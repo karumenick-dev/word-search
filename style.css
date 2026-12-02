@@ -1,13 +1,14 @@
 :root {
-  --app-bg: #f1f5f9;
-  --bar-bg: rgba(255, 255, 255, 0.92);
+  --app-bg: #eef2f6;
+  --bar-bg: rgba(255, 255, 255, 0.96);
   --bar-border: rgba(15, 23, 42, 0.08);
   --pill-bg: #ffffff;
   --pill-text: #1e293b;
   --pill-border: #cbd5e1;
-  --pill-hover: #f8fafc;
-  --pill-active-bg: #0f172a;
+  --pill-hover: #f1f5f9;
+  --pill-active-bg: #0d9488;
   --pill-active-text: #ffffff;
+  --pill-active-border: #0f766e;
   --menu-bg: #ffffff;
   --menu-shadow: 0 12px 30px rgba(15, 23, 42, 0.16);
 
@@ -21,28 +22,30 @@
 
 [data-theme="dark"] {
   --app-bg: #0b0f19;
-  --bar-bg: rgba(17, 24, 39, 0.94);
+  --bar-bg: rgba(17, 24, 39, 0.96);
   --bar-border: rgba(255, 255, 255, 0.1);
   --pill-bg: #1e293b;
-  --pill-text: #f1f5f9;
+  --pill-text: #f8fafc;
   --pill-border: #334155;
-  --pill-hover: #334155;
-  --pill-active-bg: #f8fafc;
-  --pill-active-text: #0f172a;
+  --pill-hover: #293548;
+  --pill-active-bg: #38bdf8;
+  --pill-active-text: #090d16;
+  --pill-active-border: #7dd3fc;
   --menu-bg: #1e293b;
-  --menu-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+  --menu-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
 }
 
 [data-theme="sepia"] {
   --app-bg: #dfd3c3;
-  --bar-bg: rgba(244, 236, 224, 0.94);
+  --bar-bg: rgba(247, 240, 230, 0.96);
   --bar-border: rgba(92, 64, 51, 0.15);
-  --pill-bg: #f7efe5;
-  --pill-text: #43302b;
+  --pill-bg: #fbf6ef;
+  --pill-text: #3e2b23;
   --pill-border: #c8b6a6;
   --pill-hover: #efe3d4;
-  --pill-active-bg: #5c4033;
-  --pill-active-text: #fdf8f2;
+  --pill-active-bg: #8c4a27;
+  --pill-active-text: #ffffff;
+  --pill-active-border: #6f381b;
   --menu-bg: #fbf6ef;
   --menu-shadow: 0 12px 28px rgba(67, 48, 43, 0.18);
 }
@@ -87,7 +90,7 @@ body {
   overflow: hidden;
 }
 
-/* Compact Top Control Bar */
+/* Compact Top Control Bar (3 centered rows) */
 .control-bar {
   flex-shrink: 0;
   position: relative;
@@ -95,10 +98,10 @@ body {
   background: var(--bar-bg);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--bar-border);
-  padding: 0.45rem 1rem;
+  padding: 0.4rem 1rem 0.45rem;
   display: flex;
   flex-direction: column;
-  gap: 0.38rem;
+  gap: 0.34rem;
 }
 
 .control-row {
@@ -106,15 +109,15 @@ body {
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 0.45rem;
+  gap: 0.5rem;
 }
 
 .pill-group {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.28rem;
-  padding: 0.2rem;
+  gap: 0.26rem;
+  padding: 0.18rem;
   border-radius: 999px;
   background: rgba(125, 125, 125, 0.08);
 }
@@ -125,29 +128,30 @@ body {
   background: var(--pill-bg);
   color: var(--pill-text);
   font-family: inherit;
-  font-size: 0.74rem;
+  font-size: 0.73rem;
   font-weight: 600;
-  padding: 0.3rem 0.68rem;
+  padding: 0.28rem 0.68rem;
   border-radius: 999px;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.38rem;
   transition: transform 0.15s ease, background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
   user-select: none;
   white-space: nowrap;
 }
 
-.pill:hover:not(:disabled) {
+.pill:hover:not(:disabled):not(.active) {
   background: var(--pill-hover);
   transform: translateY(-1px);
 }
 
 .pill.active {
-  background: var(--pill-active-bg);
+  background-color: var(--pill-active-bg);
   color: var(--pill-active-text);
-  border-color: var(--pill-active-bg);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+  border-color: var(--pill-active-border);
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
 }
 
 /* Arrow cursor when PREVIOUS / NEXT is disabled */
@@ -156,21 +160,27 @@ body {
   cursor: default;
 }
 
-/* Dropdown Pill Menus (Mode & Background) */
+/* Dropdown Pill Menus (Mode, Background & Highlighter) */
 .dropdown-pill-wrap {
   position: relative;
   display: inline-flex;
 }
 
 .dropdown-trigger {
-  padding: 0.34rem 0.78rem;
+  padding: 0.32rem 0.8rem;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
 }
 
 .dropdown-trigger .chevron {
   font-size: 0.7rem;
-  opacity: 0.75;
+  opacity: 0.8;
   transition: transform 0.2s ease;
+}
+
+.dropdown-pill-wrap.open .dropdown-trigger {
+  background-color: var(--pill-active-bg);
+  color: var(--pill-active-text);
+  border-color: var(--pill-active-border);
 }
 
 .dropdown-pill-wrap.open .dropdown-trigger .chevron {
@@ -181,7 +191,7 @@ body {
   position: absolute;
   top: calc(100% + 6px);
   left: 0;
-  min-width: 175px;
+  min-width: 195px;
   background: var(--menu-bg);
   border: 1px solid var(--pill-border);
   border-radius: 12px;
@@ -215,9 +225,9 @@ body {
   background: transparent;
   color: var(--pill-text);
   font-family: inherit;
-  font-size: 0.76rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  padding: 0.42rem 0.65rem;
+  padding: 0.4rem 0.65rem;
   border-radius: 8px;
   cursor: pointer;
   display: flex;
@@ -225,11 +235,17 @@ body {
   justify-content: space-between;
   gap: 0.5rem;
   text-align: left;
-  transition: background-color 0.15s ease;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-.dropdown-item:hover {
+.dropdown-item:hover:not(.active) {
   background: rgba(125, 125, 125, 0.12);
+}
+
+.dropdown-item.active {
+  background-color: var(--pill-active-bg);
+  color: var(--pill-active-text);
+  font-weight: 700;
 }
 
 .dropdown-item .item-left {
@@ -251,15 +267,15 @@ body {
   width: 11px;
   height: 11px;
   border-radius: 50%;
-  border: 1px solid rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(0, 0, 0, 0.28);
   display: inline-block;
   flex-shrink: 0;
 }
 
 .page-indicator {
-  font-size: 0.74rem;
+  font-size: 0.73rem;
   font-weight: 700;
-  padding: 0 0.45rem;
+  padding: 0 0.5rem;
   font-variant-numeric: tabular-nums;
 }
 
@@ -270,15 +286,15 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0.75rem 1rem 0.95rem;
+  padding: 0.55rem 1rem 0.75rem;
   perspective: 2400px;
 }
 
 .book-scene {
   width: 100%;
-  max-width: 1060px;
+  max-width: 1040px;
   height: 100%;
-  max-height: 560px;
+  max-height: 525px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -307,7 +323,7 @@ body {
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
 }
 
-/* Default Arrow Cursor on pages; Pointing Finger ONLY when page turn is available */
+/* Arrow Cursor by default; Pointing Finger ONLY when page turn is available */
 .page {
   position: relative;
   height: 100%;
@@ -336,7 +352,7 @@ body {
   position: relative;
   z-index: 2;
   height: 100%;
-  padding: 1.15rem 1.45rem;
+  padding: 1rem 1.35rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -425,42 +441,42 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   color: var(--page-muted);
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.2rem;
 }
 
 .puzzle-number {
   background: rgba(125, 125, 125, 0.15);
-  padding: 0.15rem 0.55rem;
+  padding: 0.14rem 0.5rem;
   border-radius: 999px;
 }
 
 .puzzle-title {
   font-family: 'Playfair Display', Georgia, serif;
-  font-size: clamp(1.15rem, 1.85vw, 1.45rem);
+  font-size: clamp(1.1rem, 1.75vw, 1.38rem);
   line-height: 1.15;
-  margin-bottom: 0.2rem;
+  margin-bottom: 0.18rem;
 }
 
 .puzzle-subtitle {
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   color: var(--page-muted);
-  margin-bottom: 0.7rem;
+  margin-bottom: 0.55rem;
 }
 
 .progress-bar-wrap {
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.6rem;
 }
 
 .progress-label {
   display: flex;
   justify-content: space-between;
-  font-size: 0.73rem;
+  font-size: 0.71rem;
   font-weight: 600;
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.22rem;
 }
 
 .progress-track {
@@ -481,20 +497,20 @@ body {
   list-style: none;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.3rem 0.65rem;
+  gap: 0.24rem 0.6rem;
   margin-bottom: auto;
   cursor: default;
 }
 
 .word-item {
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   font-weight: 600;
   letter-spacing: 0.02em;
-  padding: 0.2rem 0.35rem;
+  padding: 0.16rem 0.32rem;
   border-radius: 5px;
   display: flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.38rem;
   transition: opacity 0.25s ease;
 }
 
@@ -512,13 +528,13 @@ body {
 }
 
 .page-footer {
-  margin-top: 0.65rem;
-  padding-top: 0.55rem;
+  margin-top: 0.5rem;
+  padding-top: 0.45rem;
   border-top: 1px solid var(--grid-border);
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   color: var(--page-muted);
 }
 
@@ -526,9 +542,9 @@ body {
   background: transparent;
   border: 1px solid var(--grid-border);
   color: var(--page-text);
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 600;
-  padding: 0.24rem 0.55rem;
+  padding: 0.22rem 0.5rem;
   border-radius: 6px;
   cursor: pointer;
 }
@@ -537,18 +553,18 @@ body {
   background: var(--cell-hover);
 }
 
-/* Right Page Word Search Grid — Constrained to fit cleanly inside the book page */
+/* Right Page Word Search Grid */
 .grid-page-inner {
   align-items: center;
   justify-content: center;
-  padding: 0.85rem 1.15rem 0.65rem;
-  gap: 0.35rem;
+  padding: 0.7rem 1rem 0.55rem;
+  gap: 0.3rem;
 }
 
 .grid-wrapper {
   position: relative;
-  height: calc(100% - 1.4rem);
-  max-height: 465px;
+  height: calc(100% - 1.3rem);
+  max-height: 440px;
   aspect-ratio: 1 / 1;
   border: 2px solid var(--grid-border);
   border-radius: 6px;
@@ -580,7 +596,7 @@ body {
   justify-content: center;
   font-family: 'JetBrains Mono', monospace;
   font-weight: 700;
-  font-size: clamp(0.68rem, 1.55dvh, 0.98rem);
+  font-size: clamp(0.65rem, 1.48dvh, 0.94rem);
   color: var(--page-text);
   border-radius: 4px;
   transition: background-color 0.1s ease, transform 0.1s ease;
@@ -595,7 +611,7 @@ body {
 }
 
 .page-number-bottom {
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   font-weight: 700;
   color: var(--page-muted);
   line-height: 1;
@@ -604,14 +620,14 @@ body {
 /* Toast */
 .toast {
   position: fixed;
-  bottom: 1rem;
+  bottom: 0.9rem;
   left: 50%;
   transform: translateX(-50%) translateY(20px);
   background: #0f172a;
   color: #ffffff;
-  padding: 0.5rem 1.05rem;
+  padding: 0.48rem 1rem;
   border-radius: 999px;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 600;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
   opacity: 0;
