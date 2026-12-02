@@ -1,0 +1,382 @@
+{
+  "meta": {
+    "title": "Wanderlust Word Search",
+    "subtitle": "A Global Puzzle Adventure Through Countries, Landmarks, and Cultures",
+    "author": "Nicholas Charles",
+    "totalPuzzles": 60
+  },
+  "categories": [
+    "Countries",
+    "Cities",
+    "Landmarks",
+    "Dishes",
+    "Wildlife",
+    "Festivals",
+    "Languages",
+    "Beaches",
+    "Mountains",
+    "Lakes"
+  ],
+  "puzzles": [
+    {
+      "id": 1,
+      "category": "Countries",
+      "title": "COUNTRIES IN NORTH AMERICA",
+      "words": ["ARUBA", "BAHAMAS", "BARBADOS", "BERMUDA", "CANADA", "COSTA RICA", "CUBA", "GUATEMALA", "HONDURAS", "JAMAICA", "NICARAGUA", "UNITED STATES"]
+    },
+    {
+      "id": 2,
+      "category": "Countries",
+      "title": "COUNTRIES IN SOUTH AMERICA",
+      "words": ["ARGENTINA", "BOLIVIA", "BRAZIL", "CHILE", "COLOMBIA", "ECUADOR", "FRENCH GUIANA", "GUYANA", "PARAGUAY", "PERU", "SURINAME", "URUGUAY"]
+    },
+    {
+      "id": 3,
+      "category": "Countries",
+      "title": "COUNTRIES IN EUROPE",
+      "words": ["ALBANIA", "BELGIUM", "CROATIA", "DENMARK", "FINLAND", "FRANCE", "GERMANY", "MALTA", "NORWAY", "POLAND", "PORTUGAL", "SWITZERLAND"]
+    },
+    {
+      "id": 4,
+      "category": "Countries",
+      "title": "COUNTRIES IN ASIA",
+      "words": ["AZERBAIJAN", "BAHRAIN", "CHINA", "INDIA", "ISRAEL", "JAPAN", "MALAYSIA", "PHILIPPINES", "QATAR", "SINGAPORE", "SOUTH KOREA", "TAIWAN"]
+    },
+    {
+      "id": 5,
+      "category": "Countries",
+      "title": "COUNTRIES IN AFRICA",
+      "words": ["ANGOLA", "BOTSWANA", "CAMEROON", "EGYPT", "GHANA", "KENYA", "LIBYA", "MADAGASCAR", "SENEGAL", "TANZANIA", "UGANDA", "ZIMBABWE"]
+    },
+    {
+      "id": 6,
+      "category": "Countries",
+      "title": "COUNTRIES IN OCEANIA",
+      "words": ["AUSTRALIA", "FIJI", "GUAM", "KIRIBATI", "NEW ZEALAND", "NAURU", "NIUE", "PALAU", "SAMOA", "TONGA", "TOKELAU", "VANUATU"]
+    },
+    {
+      "id": 7,
+      "category": "Cities",
+      "title": "CITIES IN NORTH AMERICA",
+      "words": ["CANCUN", "CHICAGO", "LAS VEGAS", "LOS ANGELES", "MEXICO CITY", "MIAMI", "MONTREAL", "NEW YORK CITY", "SAN FRANCISCO", "TORONTO", "VANCOUVER", "WASHINGTON DC"]
+    },
+    {
+      "id": 8,
+      "category": "Cities",
+      "title": "CITIES IN SOUTH AMERICA",
+      "words": ["ASUNCIÓN", "BOGOTÁ", "BUENOS AIRES", "LA PAZ", "LIMA", "MEDELLÍN", "MONTEVIDEO", "QUITO", "RECIFE", "RIO DE JANEIRO", "SANTIAGO", "SÃO PAULO"]
+    },
+    {
+      "id": 9,
+      "category": "Cities",
+      "title": "CITIES IN EUROPE",
+      "words": ["AMSTERDAM", "ATHENS", "BARCELONA", "BERLIN", "LISBON", "LONDON", "MADRID", "MILAN", "PARIS", "PRAGUE", "ROME", "VIENNA"]
+    },
+    {
+      "id": 10,
+      "category": "Cities",
+      "title": "CITIES IN ASIA",
+      "words": ["BANGKOK", "BEIJING", "DELHI", "DUBAI", "HONG KONG", "ISTANBUL", "KUALA LUMPUR", "MUMBAI", "SEOUL", "SHANGHAI", "SINGAPORE", "TOKYO"]
+    },
+    {
+      "id": 11,
+      "category": "Cities",
+      "title": "CITIES IN AFRICA",
+      "words": ["ABIDJAN", "ACCRA", "ADDIS ABABA", "ALGIERS", "CAIRO", "CAPE TOWN", "CASABLANCA", "DAKAR", "JOHANNESBURG", "KIGALI", "LAGOS", "NAIROBI"]
+    },
+    {
+      "id": 12,
+      "category": "Cities",
+      "title": "CITIES IN OCEANIA",
+      "words": ["ADELAIDE", "APIA", "AUCKLAND", "BRISBANE", "CHRISTCHURCH", "MELBOURNE", "NADI", "PERTH", "PORT MORESBY", "SUVA", "SYDNEY", "WELLINGTON"]
+    },
+    {
+      "id": 13,
+      "category": "Landmarks",
+      "title": "LANDMARKS IN NORTH AMERICA",
+      "words": ["ALCATRAZ ISLAND", "CHICHEN ITZA", "CN TOWER", "GOLDEN GATE BRIDGE", "GRAND CANYON", "LINCOLN MEMORIAL", "MACHU PICCHU", "MOUNT RUSHMORE", "NIAGARA FALLS", "STATUE OF LIBERTY", "TIMES SQUARE", "WHITE HOUSE"]
+    },
+    {
+      "id": 14,
+      "category": "Landmarks",
+      "title": "LANDMARKS IN SOUTH AMERICA",
+      "words": ["CHRIST THE REDEEMER", "EASTER ISLAND MOAI", "FITZ ROY", "GALÁPAGOS ISLANDS", "IGUAZU FALLS", "LAKE TITICACA", "MACHU PICCHU", "MOUNT RORAIMA", "NAZCA LINES", "PATAGONIA", "SUGARLOAF", "UYUNI SALT FLATS"]
+    },
+    {
+      "id": 15,
+      "category": "Landmarks",
+      "title": "LANDMARKS IN EUROPE",
+      "words": ["ACROPOLIS OF ATHENS", "BIG BEN", "BRANDENBURG GATE", "COLOSSEUM", "EIFFEL TOWER", "LA SAGRADA FAMILIA", "LEANING TOWER OF PISA", "LOUVRE MUSEUM", "NEUSCHWANSTEIN", "ST PETER'S BASILICA", "STONEHENGE", "TREVI FOUNTAIN"]
+    },
+    {
+      "id": 16,
+      "category": "Landmarks",
+      "title": "LANDMARKS IN ASIA",
+      "words": ["ANGKOR WAT", "BURJ KHALIFA", "HAGIA SOPHIA", "HAWA MAHAL", "MOUNT EVEREST", "PETRA", "SHWEDAGON PAGODA", "TAJ MAHAL", "TERRACOTTA ARMY", "TOKYO TOWER", "WAILING WALL", "WAT ARUN"]
+    },
+    {
+      "id": 17,
+      "category": "Landmarks",
+      "title": "LANDMARKS IN AFRICA",
+      "words": ["AIT BENHADDOU", "CAPE OF GOOD HOPE", "GIZA PYRAMIDS", "KARNAK TEMPLE", "LAKE VICTORIA", "MAASAI MARA", "MOUNT KILIMANJARO", "NGORONGORO CRATER", "ROBBEN ISLAND", "SAHARA DESERT", "TABLE MOUNTAIN", "VICTORIA FALLS"]
+    },
+    {
+      "id": 18,
+      "category": "Landmarks",
+      "title": "LANDMARKS IN OCEANIA",
+      "words": ["BONDI BEACH", "BUNGLE BUNGLES", "GREAT BARRIER REEF", "HOBBITON", "MILFORD SOUND", "MOUNT COOK", "OPERA HOUSE", "PORT ARTHUR", "ROYAL BOTANIC GARDEN", "SAMOA CULTURAL VILLAGE", "SYDNEY HARBOUR BRIDGE", "ULURU"]
+    },
+    {
+      "id": 19,
+      "category": "Dishes",
+      "title": "DISHES IN NORTH AMERICA",
+      "words": ["APPLE PIE", "BAGEL", "BARBECUE RIBS", "BURRITO", "CHEESEBURGER", "CLAM CHOWDER", "FRIED CHICKEN", "HOT DOG", "JAMBALAYA", "MAC AND CHEESE", "POUTINE", "TACOS"]
+    },
+    {
+      "id": 20,
+      "category": "Dishes",
+      "title": "DISHES IN SOUTH AMERICA",
+      "words": ["AJI DE GALLINA", "AREPAS", "ASADO", "BANDEJA PAISA", "CEVICHE", "CHURRASCO", "EMPANADAS", "FEIJOADA", "MOQUECA", "PASTEL", "PUPUSA", "TAMALES"]
+    },
+    {
+      "id": 21,
+      "category": "Dishes",
+      "title": "DISHES IN EUROPE",
+      "words": ["BORSCHT", "BRATWURST", "CRÊPES", "FISH AND CHIPS", "GOULASH", "LASAGNA", "MOUSSAKA", "PAELLA", "PIEROGI", "PIZZA", "SCHNITZEL", "SPAGHETTI"]
+    },
+    {
+      "id": 22,
+      "category": "Dishes",
+      "title": "DISHES IN ASIA",
+      "words": ["BIRYANI", "BULGOGI", "DIM SUM", "DUMPLINGS", "HOT POT", "KATSU CURRY", "NASI GORENG", "PAD THAI", "PHO", "RAMEN", "SATAY", "SUSHI"]
+    },
+    {
+      "id": 23,
+      "category": "Dishes",
+      "title": "DISHES IN AFRICA",
+      "words": ["BOBOTIE", "BUNNY CHOW", "COUSCOUS", "EGUSI SOUP", "INJERA", "JOLLOF RICE", "KOSHARI", "MUAMBA DE GALINHA", "PAP", "PIRI PIRI CHICKEN", "SUYA", "TAGINE"]
+    },
+    {
+      "id": 24,
+      "category": "Dishes",
+      "title": "DISHES IN OCEANIA",
+      "words": ["ANZAC BISCUITS", "BARRAMUNDI", "FISH AND CHIPS", "HĀNGI", "KANGAROO MEAT", "LAMINGTONS", "MEAT PIE", "PAVLOVA", "SAUSAGE SIZZLE", "TIM TAMS", "VEGEMITE TOAST", "WITCHETTY GRUB"]
+    },
+    {
+      "id": 25,
+      "category": "Wildlife",
+      "title": "WILDLIFE IN NORTH AMERICA",
+      "words": ["AMERICAN BISON", "BALD EAGLE", "BEAVER", "BLACK BEAR", "BOBCAT", "COYOTE", "GRIZZLY BEAR", "MOOSE", "MOUNTAIN LION", "RACCOON", "SKUNK", "WHITE-TAILED DEER"]
+    },
+    {
+      "id": 26,
+      "category": "Wildlife",
+      "title": "WILDLIFE IN SOUTH AMERICA",
+      "words": ["ANACONDA", "ANTEATER", "CAPYBARA", "CONDOR", "HOWLER MONKEY", "JAGUAR", "LLAMA", "MACAW", "PIRANHA", "SLOTH", "TAPIR", "TOUCAN"]
+    },
+    {
+      "id": 27,
+      "category": "Wildlife",
+      "title": "WILDLIFE IN EUROPE",
+      "words": ["ALPINE IBEX", "BADGER", "BARN OWL", "BROWN BEAR", "CHAMOIS", "EURASIAN EAGLE OWL", "EURASIAN LYNX", "EUROPEAN BISON", "EUROPEAN HEDGEHOG", "RED DEER", "RED FOX", "WOLF"]
+    },
+    {
+      "id": 28,
+      "category": "Wildlife",
+      "title": "WILDLIFE IN ASIA",
+      "words": ["ASIAN ELEPHANT", "ASIATIC BLACK BEAR", "BENGAL TIGER", "BINTURONG", "GIANT PANDA", "INDIAN COBRA", "INDIAN PEACOCK", "KOMODO DRAGON", "ORANGUTAN", "RED PANDA", "SNOW LEOPARD", "YAK"]
+    },
+    {
+      "id": 29,
+      "category": "Wildlife",
+      "title": "WILDLIFE IN AFRICA",
+      "words": ["AFRICAN BUFFALO", "AFRICAN ELEPHANT", "AFRICAN LEOPARD", "CHEETAH", "GIRAFFE", "GORILLA", "HIPPOPOTAMUS", "HYENA", "LION", "MEERKAT", "RHINOCEROS", "ZEBRA"]
+    },
+    {
+      "id": 30,
+      "category": "Wildlife",
+      "title": "WILDLIFE IN OCEANIA",
+      "words": ["DINGO", "DUGONG", "EMU", "FRILL-NECKED LIZARD", "GREEN TREE PYTHON", "KOALA", "KOOKABURRA", "PLATYPUS", "RED KANGAROO", "SALTWATER CROCODILE", "TASMANIAN DEVIL", "TREE KANGAROO"]
+    },
+    {
+      "id": 31,
+      "category": "Festivals",
+      "title": "FESTIVALS IN NORTH AMERICA",
+      "words": ["CALGARY STAMPEDE", "CARNIVAL USA", "COACHELLA", "DAY OF THE DEAD", "JAZZ FEST NOLA", "MARDI GRAS", "QUEBEC CARNIVAL", "SANTA FE MARKET", "SXSW", "TORONTO FILM FEST", "VANCOUVER FEST", "WOODSTOCK"]
+    },
+    {
+      "id": 32,
+      "category": "Festivals",
+      "title": "FESTIVALS IN SOUTH AMERICA",
+      "words": ["CARNIVAL BRAZIL", "FESTA JUNINA", "INTI RAYMI", "LOLLAPALOOZA", "PACHAMAMA FEST", "PARINTINS", "PUNO FEST", "SEMANA SANTA", "TANGO FESTIVAL", "VALLENATO FEST", "VENDIMIA", "VIÑA DEL MAR"]
+    },
+    {
+      "id": 33,
+      "category": "Festivals",
+      "title": "FESTIVALS IN EUROPE",
+      "words": ["CARNEVALE VENEZIA", "EDINBURGH FRINGE", "LA TOMATINA", "MARDI GRAS", "OKTOBERFEST", "RUNNING OF BULLS", "ST PATRICKS DAY", "SZIGET FESTIVAL", "TOMORROWLAND", "VENICE CARNIVAL", "WINTER WONDERLAND", "WURSTMARKT"]
+    },
+    {
+      "id": 34,
+      "category": "Festivals",
+      "title": "FESTIVALS IN ASIA",
+      "words": ["BAISAKHI", "DIWALI", "HANAMI", "HMONG NEW YEAR", "HOLI", "LANTERN FESTIVAL", "LOY KRATHONG", "MID-AUTUMN FEST", "SONGKRAN", "TET FESTIVAL", "THAIPUSAM", "YULE FESTIVAL"]
+    },
+    {
+      "id": 35,
+      "category": "Festivals",
+      "title": "FESTIVALS IN AFRICA",
+      "words": ["ADDIS FILM FEST", "CAPE TOWN JAZZ", "DURBAR FESTIVAL", "FESPACO", "FÊTE DE LA MUSIQUE", "HIFA", "LAKE OF STARS", "MWAKA KOGWA", "SAUTI ZA BUSARA", "TIMKAT", "UMHLANGA", "WORLD MUSIC FEST"]
+    },
+    {
+      "id": 36,
+      "category": "Festivals",
+      "title": "FESTIVALS IN OCEANIA",
+      "words": ["ALOHA FESTIVAL", "AUSTRALIA DAY", "CAROLS CANDLELIGHT", "DUNEDIN FRINGE", "GOOD VIBRATIONS", "MELBOURNE FEST", "MOOMBA FESTIVAL", "NEW ZEALAND FEST", "QUEENSTOWN FEST", "SYDNEY NYE", "TAIRAWHITI FEST", "WOODFORD FOLK"]
+    },
+    {
+      "id": 37,
+      "category": "Languages",
+      "title": "LANGUAGES IN NORTH AMERICA",
+      "words": ["CHINESE", "CREE", "ENGLISH", "FRENCH", "GERMAN", "ITALIAN", "KOREAN", "NAVAJO", "RUSSIAN", "SPANISH", "TAGALOG", "VIETNAMESE"]
+    },
+    {
+      "id": 38,
+      "category": "Languages",
+      "title": "LANGUAGES IN SOUTH AMERICA",
+      "words": ["ACHAGUA", "AYMARA", "CHIQUITANO", "GUARANI", "MAPUDUNGUN", "PORTUGUESE", "QUECHUA", "SPANISH", "TICUNA", "WARAO", "WAYUU", "YANOMAMI"]
+    },
+    {
+      "id": 39,
+      "category": "Languages",
+      "title": "LANGUAGES IN EUROPE",
+      "words": ["CZECH", "DUTCH", "ENGLISH", "FRENCH", "GERMAN", "GREEK", "ITALIAN", "POLISH", "PORTUGUESE", "RUSSIAN", "SPANISH", "UKRAINIAN"]
+    },
+    {
+      "id": 40,
+      "category": "Languages",
+      "title": "LANGUAGES IN ASIA",
+      "words": ["ARABIC", "BENGALI", "HINDI", "JAPANESE", "KOREAN", "MANDARIN", "RUSSIAN", "TELUGU", "THAI", "TURKISH", "URDU", "VIETNAMESE"]
+    },
+    {
+      "id": 41,
+      "category": "Languages",
+      "title": "LANGUAGES IN AFRICA",
+      "words": ["AMHARIC", "ARABIC", "BERBER", "FULANI", "HAUSA", "IGBO", "OROMO", "SHONA", "SOMALI", "SWAHILI", "YORUBA", "ZULU"]
+    },
+    {
+      "id": 42,
+      "category": "Languages",
+      "title": "LANGUAGES IN OCEANIA",
+      "words": ["BISLAMA", "CHAMORRO", "ENGLISH", "FIJIAN", "HAWAIIAN", "HIRI MOTU", "MAORI", "MARSHALLESE", "PALAUAN", "SAMOAN", "TOK PISIN", "TONGAN"]
+    },
+    {
+      "id": 43,
+      "category": "Beaches",
+      "title": "BEACHES IN NORTH AMERICA",
+      "words": ["BAHAMAS PINK SAND", "CANCUN BEACH", "CLEARWATER BEACH", "EAGLE BEACH", "GRACE BAY", "HAPUNA BEACH", "PLAYA DEL CARMEN", "PLAYA NORTE", "SEVEN MILE BEACH", "SOUTH BEACH", "TULUM BEACH", "WAIKIKI BEACH"]
+    },
+    {
+      "id": 44,
+      "category": "Beaches",
+      "title": "BEACHES IN SOUTH AMERICA",
+      "words": ["BAIA DO SANCHO", "BARRA DA TIJUCA", "COPACABANA", "EL CABO DE LA VELA", "IPANEMA BEACH", "JERICOACOARA", "LOPES MENDES", "MANCORA BEACH", "MONTAÑITA", "PRAIA DO ROSA", "PUNTA DEL ESTE", "TAIPUS DE FORA"]
+    },
+    {
+      "id": 45,
+      "category": "Beaches",
+      "title": "BEACHES IN EUROPE",
+      "words": ["CALA GOLORITZÉ", "CALA MACARELLA", "ELAFONISSI BEACH", "FIG TREE BAY", "NAVAGIO BEACH", "PLAYA DE LAS CATEDRALES", "PRAIA DA MARINHA", "REYNISFJARA", "SAN VITO LO CAPO", "SES ILLETES", "SVETI STEFAN", "ZLATNI RAT"]
+    },
+    {
+      "id": 46,
+      "category": "Beaches",
+      "title": "BEACHES IN ASIA",
+      "words": ["BORACAY", "COX'S BAZAR", "EL NIDO", "HAEUNDAE BEACH", "KUTA BEACH", "MIYAKO ISLAND", "NGAPALI BEACH", "NHA TRANG", "PHUKET", "RADHANAGAR BEACH", "TIOMAN ISLAND", "WHITE BEACH"]
+    },
+    {
+      "id": 47,
+      "category": "Beaches",
+      "title": "BEACHES IN AFRICA",
+      "words": ["ANSE SOURCE D'ARGENT", "BAZARUTO ARCHIPELAGO", "BELLE MARE", "CAPE MACLEAR", "CLIFTON BEACH", "DIANI BEACH", "ELMINA BEACH", "ESSAOUIRA BEACH", "NUNGWI BEACH", "SALY BEACH", "SANTA MARIA BEACH", "SKELETON COAST"]
+    },
+    {
+      "id": 48,
+      "category": "Beaches",
+      "title": "BEACHES IN OCEANIA",
+      "words": ["BELLS BEACH", "BONDI BEACH", "BYRON BAY", "CABLE BEACH", "CHAMPAGNE BEACH", "CORAL BAY", "CURRUMBIN BEACH", "HOT WATER BEACH", "HYAMS BEACH", "MATIRA BEACH", "NATADOLA BEACH", "WHITEHAVEN BEACH"]
+    },
+    {
+      "id": 49,
+      "category": "Mountains",
+      "title": "MOUNTAINS IN NORTH AMERICA",
+      "words": ["DENALI", "ELBERT", "GRAND TETON", "HALEAKALĀ", "HOOD", "KEA", "LOGAN", "PICO DE ORIZABA", "RAINIER", "ROBSON", "ROCKY MOUNTAINS", "SIERRA NEVADA"]
+    },
+    {
+      "id": 50,
+      "category": "Mountains",
+      "title": "MOUNTAINS IN SOUTH AMERICA",
+      "words": ["ACONCAGUA", "ANDES", "CERRO BONETE", "CERRO TORRE", "CHIMBORAZO", "CORDILLERA BLANCA", "FITZ ROY", "HUASCARÁN", "ILLIMANI", "OJOS DEL SALADO", "PICO DA NEBLINA", "VINICUNCA"]
+    },
+    {
+      "id": 51,
+      "category": "Mountains",
+      "title": "MOUNTAINS IN EUROPE",
+      "words": ["BEN NEVIS", "ELBRUS", "ETNA", "GROSSGLOCKNER", "MATTERHORN", "MONT BLANC", "OLYMPUS", "PICO DEL TEIDE", "PYRENEES", "TRIGLAV", "VELKÝ KRIVÁŇ", "ZUGSPITZE"]
+    },
+    {
+      "id": 52,
+      "category": "Mountains",
+      "title": "MOUNTAINS IN ASIA",
+      "words": ["ANNAPURNA", "DAMAVAND", "EVEREST", "FUJI", "GODWIN AUSTEN", "HIDDEN PEAK", "KANGCHENJUNGA", "MAKALU", "MANASLU", "NANGA PARBAT", "SHISHAPANGMA", "URAL MOUNTAINS"]
+    },
+    {
+      "id": 53,
+      "category": "Mountains",
+      "title": "MOUNTAINS IN AFRICA",
+      "words": ["ATLAS", "BRANDBERG", "DRAKENSBERG", "ELGON", "KENYA", "KILIMANJARO", "MERU", "NYIRAGONGO", "RWENZORI", "SIMIEN", "TABLE MOUNTAIN", "TAHAT"]
+    },
+    {
+      "id": 54,
+      "category": "Mountains",
+      "title": "MOUNTAINS IN OCEANIA",
+      "words": ["AORAKI", "COOK", "CRADLE MOUNTAIN", "GLASS HOUSE", "GOWER", "KOSCIUSZKO", "MAUNA LOA", "RUAPEHU", "SNOWY MOUNTAINS", "TARANAKI", "WILHELM", "WOLLUMBIN"]
+    },
+    {
+      "id": 55,
+      "category": "Lakes",
+      "title": "LAKES IN NORTH AMERICA",
+      "words": ["CHAMPLAIN", "CRATER LAKE", "ERIE", "GREAT BEAR", "GREAT SALT", "HURON", "MICHIGAN", "NICARAGUA", "ONTARIO", "SUPERIOR", "TAHOE", "WINNIPEG"]
+    },
+    {
+      "id": 56,
+      "category": "Lakes",
+      "title": "LAKES IN SOUTH AMERICA",
+      "words": ["ARGENTINO", "BUENOS AIRES", "CHUNGARÁ", "GUATAVITA", "LAGUNA COLORADA", "LAGUNA VERDE", "MARACAIBO", "NAHUEL HUAPI", "PEHOÉ", "POOPÓ", "TITICACA", "VIEDMA"]
+    },
+    {
+      "id": 57,
+      "category": "Lakes",
+      "title": "LAKES IN EUROPE",
+      "words": ["BALATON", "BLED", "CONSTANCE", "GENEVA", "LADOGA", "LOCH LOMOND", "LOCH NESS", "LUCERNE", "MAGGIORE", "OHRID", "ONEGA", "SAIMAA"]
+    },
+    {
+      "id": 58,
+      "category": "Lakes",
+      "title": "LAKES IN ASIA",
+      "words": ["ARAL SEA", "BAIKAL", "BALKHASH", "BIWA", "CASPIAN SEA", "ISSYK-KUL", "KHANKA", "LOP NUR", "QINGHAI", "SEA OF GALILEE", "TOBA", "TONLE SAP"]
+    },
+    {
+      "id": 59,
+      "category": "Lakes",
+      "title": "LAKES IN AFRICA",
+      "words": ["ALBERT", "CHAD", "EDWARD", "KIVU", "MALAWI", "MWERU", "NAIVASHA", "NATRON", "TANGANYIKA", "TURKANA", "VICTORIA", "VOLTA"]
+    },
+    {
+      "id": 60,
+      "category": "Lakes",
+      "title": "LAKES IN OCEANIA",
+      "words": ["BARRINE", "BLUE LAKE", "BURLEY GRIFFIN", "EACHAM", "EYRE", "MANAPOURI", "PUKAKI", "ROTORUA", "TAUPO", "TEKAPO", "WAKATIPU", "WANAKA"]
+    }
+  ]
+}
