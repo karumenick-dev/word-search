@@ -8,8 +8,19 @@ export class BookUI {
     this.flipLeafEl = document.getElementById('flip-leaf');
 
     this.categoryPillsEl = document.getElementById('category-pills');
-    this.modePillsEl = document.getElementById('mode-pills');
-    this.bgPillsEl = document.getElementById('bg-pills');
+
+    // Dropdown elements
+    this.modeDropdownEl = document.getElementById('mode-dropdown');
+    this.modeTriggerEl = document.getElementById('mode-trigger');
+    this.modeMenuEl = document.getElementById('mode-menu');
+    this.currentModeLabelEl = document.getElementById('current-mode-label');
+
+    this.bgDropdownEl = document.getElementById('bg-dropdown');
+    this.bgTriggerEl = document.getElementById('bg-trigger');
+    this.bgMenuEl = document.getElementById('bg-menu');
+    this.currentBgSwatchEl = document.getElementById('current-bg-swatch');
+    this.currentBgLabelEl = document.getElementById('current-bg-label');
+
     this.highlighterPillsEl = document.getElementById('highlighter-pills');
 
     this.prevBtn = document.getElementById('prev-btn');
@@ -39,25 +50,62 @@ export class BookUI {
   }
 
   bindStaticEvents() {
-    // Theme Modes (Light, Dark, Sepia)
-    this.modePillsEl.addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-mode]');
-      if (!btn) return;
-      this.setActivePill(this.modePillsEl, btn);
-      document.documentElement.setAttribute('data-theme', btn.dataset.mode);
+    // Dropdown Toggle Logic
+    const toggleDropdown = (targetWrap, targetTrigger, otherWrap, otherTrigger) => {
+      const isOpen = targetWrap.classList.contains('open');
+      otherWrap.classList.remove('open');
+      otherTrigger.setAttribute('aria-expanded', 'false');
+
+      targetWrap.classList.toggle('open', !isOpen);
+      targetTrigger.setAttribute('aria-expanded', String(!isOpen));
+    };
+
+    this.modeTriggerEl.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleDropdown(this.modeDropdownEl, this.modeTriggerEl, this.bgDropdownEl, this.bgTriggerEl);
     });
 
-    // Four Paper Backgrounds
-    this.bgPillsEl.addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-bg]');
-      if (!btn) return;
-      this.setActivePill(this.bgPillsEl, btn);
-      const hex = btn.dataset.bg;
+    this.bgTriggerEl.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleDropdown(this.bgDropdownEl, this.bgTriggerEl, this.modeDropdownEl, this.modeTriggerEl);
+    });
+
+    // Close dropdowns on outside click or Escape key
+    document.addEventListener('click', () => this.closeAllDropdowns());
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') this.closeAllDropdowns();
+    });
+
+    // Mode Selection inside Dropdown
+    this.modeMenuEl.addEventListener('click', (e) => {
+      const item = e.target.closest('[data-mode]');
+      if (!item) return;
+      e.stopPropagation();
+      this.modeMenuEl.querySelectorAll('.dropdown-item').forEach((el) => el.classList.remove('active'));
+      item.classList.add('active');
+
+      document.documentElement.setAttribute('data-theme', item.dataset.mode);
+      this.currentModeLabelEl.textContent = item.dataset.label;
+      this.closeAllDropdowns();
+    });
+
+    // Background Selection inside Dropdown
+    this.bgMenuEl.addEventListener('click', (e) => {
+      const item = e.target.closest('[data-bg]');
+      if (!item) return;
+      e.stopPropagation();
+      this.bgMenuEl.querySelectorAll('.dropdown-item').forEach((el) => el.classList.remove('active'));
+      item.classList.add('active');
+
+      const hex = item.dataset.bg;
       document.body.style.setProperty('--page-bg', hex);
+      this.currentBgSwatchEl.style.backgroundColor = hex;
+      this.currentBgLabelEl.textContent = item.dataset.name;
 
       const isDarkBg = hex === '#291c27' || hex === '#1e2736';
       document.body.classList.toggle('dark-paper', isDarkBg);
       document.body.classList.toggle('light-paper', !isDarkBg);
+      this.closeAllDropdowns();
     });
 
     // Seven Highlighter Colors
@@ -78,20 +126,29 @@ export class BookUI {
       this.callbacks.onResetPuzzle();
     });
 
-    // Tap / Click Left Page -> Previous Page (ignoring clicks on interactive controls)
+    // Tap / Click Left Page -> Previous Page (only when turn is available)
     this.leftPageEl.addEventListener('click', (e) => {
+      if (!this.leftPageEl.classList.contains('can-turn')) return;
       if (e.target.closest('button') || e.target.closest('.word-bank')) return;
       this.callbacks.onPrevPage();
     });
 
-    // Tap / Click Right Page margins -> Next Page (ignoring drag selections inside grid)
+    // Tap / Click Right Page margins -> Next Page (only when turn is available)
     this.rightPageEl.addEventListener('click', (e) => {
+      if (!this.rightPageEl.classList.contains('can-turn')) return;
       if (e.target.closest('.grid-wrapper')) return;
       this.callbacks.onNextPage();
     });
 
     // Unified Pointer Events for Desktop Mouse Drag & Mobile Touch Drag
     this.bindGridDragEvents();
+  }
+
+  closeAllDropdowns() {
+    this.modeDropdownEl.classList.remove('open');
+    this.modeTriggerEl.setAttribute('aria-expanded', 'false');
+    this.bgDropdownEl.classList.remove('open');
+    this.bgTriggerEl.setAttribute('aria-expanded', 'false');
   }
 
   bindGridDragEvents() {
@@ -142,7 +199,6 @@ export class BookUI {
     window.addEventListener('pointercancel', handlePointerUp);
   }
 
-  // Constrains drag vector to horizontal, vertical, or exact 45-degree diagonal
   computeStraightLine(start, end) {
     const dr = end.r - start.r;
     const dc = end.c - start.c;
@@ -174,6 +230,7 @@ export class BookUI {
     this.categoryPillsEl.innerHTML = '';
     categories.forEach((cat) => {
       const btn = document.createElement('button');
+      btn.type = 'button';
       btn.className = `pill ${cat === activeCategory ? 'active' : ''}`;
       btn.textContent = cat;
       btn.dataset.category = cat;
@@ -193,16 +250,16 @@ export class BookUI {
   animatePageFlip(direction, onMidpointRender) {
     const animClass = direction === 'next' ? 'flipping-next' : 'flipping-prev';
     this.flipLeafEl.classList.remove('flipping-next', 'flipping-prev');
-    void this.flipLeafEl.offsetWidth; // Force reflow
+    void this.flipLeafEl.offsetWidth;
     this.flipLeafEl.classList.add(animClass);
 
     setTimeout(() => {
       onMidpointRender();
-    }, 310);
+    }, 300);
 
     setTimeout(() => {
       this.flipLeafEl.classList.remove(animClass);
-    }, 690);
+    }, 660);
   }
 
   renderPuzzle(puzzle, index, total, foundList, activeColor) {
@@ -212,8 +269,18 @@ export class BookUI {
     this.rightPageNumEl.textContent = `${puzzle.id}`;
     this.pageIndicatorEl.textContent = `Page ${index + 1} of ${total}`;
 
-    this.prevBtn.disabled = index === 0;
-    this.nextBtn.disabled = index === total - 1;
+    // Conditional Navigation & Cursor Availability
+    const canGoPrev = index > 0;
+    const canGoNext = index < total - 1;
+
+    this.prevBtn.disabled = !canGoPrev;
+    this.nextBtn.disabled = !canGoNext;
+
+    this.leftPageEl.classList.toggle('can-turn', canGoPrev);
+    this.rightPageEl.classList.toggle('can-turn', canGoNext);
+
+    this.leftPageEl.title = canGoPrev ? 'Tap page to go to previous page' : '';
+    this.rightPageEl.title = canGoNext ? 'Drag across letters to find words, or tap outer edge for next page' : 'Drag across letters to find words';
 
     // Update progress bar
     const totalWords = puzzle.placements.length;
@@ -264,7 +331,6 @@ export class BookUI {
   }
 
   renderHighlights(gridSize, foundList, activeSelectionCoords, activeColor) {
-    // Clear active selection styling on cells
     this.letterGridEl.querySelectorAll('.in-selection').forEach((el) => {
       el.classList.remove('in-selection');
     });
@@ -274,7 +340,6 @@ export class BookUI {
       if (cellEl) cellEl.classList.add('in-selection');
     });
 
-    // Draw smooth rounded highlighter strokes on SVG overlay
     this.highlightLayerEl.setAttribute('viewBox', `0 0 ${gridSize * 100} ${gridSize * 100}`);
     this.highlightLayerEl.innerHTML = '';
 
@@ -300,12 +365,10 @@ export class BookUI {
       this.highlightLayerEl.appendChild(line);
     };
 
-    // Draw saved word highlights
     foundList.forEach((item) => {
       drawStroke(item.coords, item.color, 0.44);
     });
 
-    // Draw live cursor/finger drag highlight
     if (activeSelectionCoords.length > 0) {
       drawStroke(activeSelectionCoords, activeColor, 0.5);
     }
