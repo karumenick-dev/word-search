@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Wanderlust Word Search — Interactive 3D Edition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="light-paper" style="--page-bg: #e8e1d5;">
+  <div class="app-shell">
+    <!-- Compact Top Control Bar -->
+    <header class="control-bar" aria-label="Puzzle Controls">
+      <!-- Row 1: Category Pills -->
+      <div class="control-row">
+        <div class="pill-group" id="category-pills" role="tablist" aria-label="Puzzle Categories">
+          <!-- Populated dynamically via ui.js -->
+        </div>
+      </div>
+
+      <!-- Row 2: Mode Dropdown, Background Dropdown, 7 Highlighter Pills & Navigation -->
+      <div class="control-row secondary-controls">
+        <!-- Mode Dropdown Pill -->
+        <div class="dropdown-pill-wrap" id="mode-dropdown">
+          <button
+            type="button"
+            class="pill dropdown-trigger"
+            id="mode-trigger"
+            aria-haspopup="true"
+            aria-expanded="false"
+          >
+            <span id="current-mode-label">☀️ Mode: Light</span>
+            <span class="chevron">▾</span>
+          </button>
+          <div class="dropdown-menu" id="mode-menu" role="menu" aria-label="Color Mode Options">
+            <button type="button" class="dropdown-item active" data-mode="light" data-label="☀️ Mode: Light" role="menuitem">
+              <span>☀️ Light</span>
+              <span class="check">✓</span>
+            </button>
+            <button type="button" class="dropdown-item" data-mode="dark" data-label="🌙 Mode: Dark" role="menuitem">
+              <span>🌙 Dark</span>
+              <span class="check">✓</span>
+            </button>
+            <button type="button" class="dropdown-item" data-mode="sepia" data-label="📜 Mode: Sepia" role="menuitem">
+              <span>📜 Sepia</span>
+              <span class="check">✓</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Background Dropdown Pill -->
+        <div class="dropdown-pill-wrap" id="bg-dropdown">
+          <button
+            type="button"
+            class="pill dropdown-trigger"
+            id="bg-trigger"
+            aria-haspopup="true"
+            aria-expanded="false"
+          >
+            <span class="swatch" id="current-bg-swatch" style="background:#e8e1d5;"></span>
+            <span id="current-bg-label">Shore Sand</span>
+            <span class="chevron">▾</span>
+          </button>
+          <div class="dropdown-menu" id="bg-menu" role="menu" aria-label="Page Background Options">
+            <button type="button" class="dropdown-item active" data-bg="#e8e1d5" data-name="Shore Sand" role="menuitem">
+              <span class="item-left"><span class="swatch" style="background:#e8e1d5;"></span>Shore Sand</span>
+              <span class="check">✓</span>
+            </button>
+            <button type="button" class="dropdown-item" data-bg="#291c27" data-name="Mulberry Dusk" role="menuitem">
+              <span class="item-left"><span class="swatch" style="background:#291c27;"></span>Mulberry Dusk</span>
+              <span class="check">✓</span>
+            </button>
+            <button type="button" class="dropdown-item" data-bg="#dce3db" data-name="Morning Mist" role="menuitem">
+              <span class="item-left"><span class="swatch" style="background:#dce3db;"></span>Morning Mist</span>
+              <span class="check">✓</span>
+            </button>
+            <button type="button" class="dropdown-item" data-bg="#1e2736" data-name="Evening Blue" role="menuitem">
+              <span class="item-left"><span class="swatch" style="background:#1e2736;"></span>Evening Blue</span>
+              <span class="check">✓</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 7 Individual Highlighter Color Pills -->
+        <div class="pill-group highlighter-pills" id="highlighter-pills" role="group" aria-label="Highlighter Colors">
+          <button type="button" class="pill active" data-color="#EAB308" title="Amber / Warm Gold">
+            <span class="swatch" style="background:#EAB308;"></span>Amber
+          </button>
+          <button type="button" class="pill" data-color="#14B8A6" title="Teal / Aqua">
+            <span class="swatch" style="background:#14B8A6;"></span>Teal
+          </button>
+          <button type="button" class="pill" data-color="#0EA5E9" title="Sky / Electric Blue">
+            <span class="swatch" style="background:#0EA5E9;"></span>Sky
+          </button>
+          <button type="button" class="pill" data-color="#F97316" title="Coral / Warm Orange">
+            <span class="swatch" style="background:#F97316;"></span>Coral
+          </button>
+          <button type="button" class="pill" data-color="#EC4899" title="Magenta / Hot Pink">
+            <span class="swatch" style="background:#EC4899;"></span>Magenta
+          </button>
+          <button type="button" class="pill" data-color="#8B5CF6" title="Purple / Lavender">
+            <span class="swatch" style="background:#8B5CF6;"></span>Purple
+          </button>
+          <button type="button" class="pill" data-color="#84CC16" title="Lime / Chartreuse">
+            <span class="swatch" style="background:#84CC16;"></span>Lime
+          </button>
+        </div>
+
+        <!-- Navigation Pills -->
+        <div class="pill-group nav-pills" role="group" aria-label="Page Navigation">
+          <button type="button" class="pill nav-btn" id="prev-btn" aria-label="Previous Page">← PREVIOUS</button>
+          <span class="page-indicator" id="page-indicator">Page 1 of 60</span>
+          <button type="button" class="pill nav-btn" id="next-btn" aria-label="Next Page">NEXT →</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 3D Book Viewport -->
+    <main class="stage">
+      <div class="book-scene">
+        <div class="book" id="book">
+          <!-- Left Page (Word Bank, Passport Progress & Instructions) -->
+          <section class="page left-page" id="left-page">
+            <div class="page-inner">
+              <div class="book-header">
+                <span class="edition-tag">WANDERLUST PASSPORT</span>
+                <span class="puzzle-number" id="puzzle-number">#1</span>
+              </div>
+              <h1 class="puzzle-title" id="puzzle-title">COUNTRIES IN NORTH AMERICA</h1>
+              <p class="puzzle-subtitle" id="puzzle-category-label">Category: Countries • Drag across letters to highlight</p>
+
+              <div class="progress-bar-wrap">
+                <div class="progress-label">
+                  <span>Words Discovered</span>
+                  <span id="words-found-count">0 / 12</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" id="progress-fill" style="width: 0%;"></div>
+                </div>
+              </div>
+
+              <ul class="word-bank" id="word-bank">
+                <!-- Word items injected here -->
+              </ul>
+
+              <footer class="page-footer">
+                <span class="tap-hint">💡 Tap page edges or use PREVIOUS / NEXT</span>
+                <button class="reset-btn" id="reset-puzzle-btn" type="button">Reset Puzzle</button>
+              </footer>
+            </div>
+            <div class="page-spine-shadow left-spine"></div>
+          </section>
+
+          <!-- Right Page (Interactive Word Search Grid) -->
+          <section class="page right-page" id="right-page">
+            <div class="page-inner grid-page-inner">
+              <div class="grid-wrapper" id="grid-wrapper">
+                <svg class="highlight-layer" id="highlight-layer"></svg>
+                <div class="letter-grid" id="letter-grid" role="grid" aria-label="Word Search Puzzle Grid">
+                  <!-- Interactive cells injected here -->
+                </div>
+              </div>
+              <div class="page-number-bottom" id="right-page-num">1</div>
+            </div>
+            <div class="page-spine-shadow right-spine"></div>
+          </section>
+
+          <!-- Animated 3D Flipping Leaf Overlay -->
+          <div class="flip-leaf" id="flip-leaf" aria-hidden="true">
+            <div class="leaf-front" id="leaf-front"></div>
+            <div class="leaf-back" id="leaf-back"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
