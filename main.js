@@ -25,6 +25,7 @@ class WanderlustApp {
       onNextPage: () => this.goToPage(this.currentIndex + 1, 'next'),
       onSelectionMove: (coords) => this.handleSelectionMove(coords),
       onSelectionComplete: (coords) => this.handleSelectionComplete(coords),
+      onRequestHint: () => this.handleRequestHint(),
       onResetPuzzle: () => this.resetCurrentPuzzle()
     });
   }
@@ -139,6 +140,29 @@ class WanderlustApp {
       // Clear non-matching selection stroke
       this.handleSelectionMove([]);
     }
+  }
+
+  handleRequestHint() {
+    const puzzle = this.currentPuzzle;
+    if (!puzzle) return;
+
+    const foundList = this.getCurrentFoundWords();
+    const foundSet = new Set(foundList.map((f) => f.clean));
+    const remaining = puzzle.placements.filter((p) => !foundSet.has(p.clean));
+
+    if (remaining.length === 0) {
+      this.ui.showToast('All words in this puzzle are already found!');
+      return;
+    }
+
+    // Pick a random unfound word, then a random letter position inside it
+    const chosenWord = remaining[Math.floor(Math.random() * remaining.length)];
+    const randomIndex = Math.floor(Math.random() * chosenWord.coords.length);
+    const targetCoord = chosenWord.coords[randomIndex];
+    const letter = puzzle.grid[targetCoord.r][targetCoord.c];
+
+    this.ui.revealHintCell(targetCoord);
+    this.ui.showToast(`😉 Hint: "${letter}" is part of ${chosenWord.display}`);
   }
 
   resetCurrentPuzzle() {
