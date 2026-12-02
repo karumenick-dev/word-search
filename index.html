@@ -20,7 +20,7 @@
         </div>
       </div>
 
-      <!-- Row 2: Mode Dropdown, Background Dropdown, 7 Highlighter Pills & Navigation -->
+      <!-- Row 2: Mode, Background & Highlighter Dropdown Pills -->
       <div class="control-row secondary-controls">
         <!-- Mode Dropdown Pill -->
         <div class="dropdown-pill-wrap" id="mode-dropdown">
@@ -60,7 +60,7 @@
             aria-expanded="false"
           >
             <span class="swatch" id="current-bg-swatch" style="background:#e8e1d5;"></span>
-            <span id="current-bg-label">Shore Sand</span>
+            <span id="current-bg-label">Background</span>
             <span class="chevron">▾</span>
           </button>
           <div class="dropdown-menu" id="bg-menu" role="menu" aria-label="Page Background Options">
@@ -83,32 +83,54 @@
           </div>
         </div>
 
-        <!-- 7 Individual Highlighter Color Pills -->
-        <div class="pill-group highlighter-pills" id="highlighter-pills" role="group" aria-label="Highlighter Colors">
-          <button type="button" class="pill active" data-color="#EAB308" title="Amber / Warm Gold">
-            <span class="swatch" style="background:#EAB308;"></span>Amber
+        <!-- Highlighter Dropdown Pill (7 Colors) -->
+        <div class="dropdown-pill-wrap" id="highlighter-dropdown">
+          <button
+            type="button"
+            class="pill dropdown-trigger"
+            id="highlighter-trigger"
+            aria-haspopup="true"
+            aria-expanded="false"
+          >
+            <span class="swatch" id="current-highlighter-swatch" style="background:#EAB308;"></span>
+            <span id="current-highlighter-label">Highlighter</span>
+            <span class="chevron">▾</span>
           </button>
-          <button type="button" class="pill" data-color="#14B8A6" title="Teal / Aqua">
-            <span class="swatch" style="background:#14B8A6;"></span>Teal
-          </button>
-          <button type="button" class="pill" data-color="#0EA5E9" title="Sky / Electric Blue">
-            <span class="swatch" style="background:#0EA5E9;"></span>Sky
-          </button>
-          <button type="button" class="pill" data-color="#F97316" title="Coral / Warm Orange">
-            <span class="swatch" style="background:#F97316;"></span>Coral
-          </button>
-          <button type="button" class="pill" data-color="#EC4899" title="Magenta / Hot Pink">
-            <span class="swatch" style="background:#EC4899;"></span>Magenta
-          </button>
-          <button type="button" class="pill" data-color="#8B5CF6" title="Purple / Lavender">
-            <span class="swatch" style="background:#8B5CF6;"></span>Purple
-          </button>
-          <button type="button" class="pill" data-color="#84CC16" title="Lime / Chartreuse">
-            <span class="swatch" style="background:#84CC16;"></span>Lime
-          </button>
+          <div class="dropdown-menu" id="highlighter-menu" role="menu" aria-label="Highlighter Color Options">
+            <button type="button" class="dropdown-item active" data-color="#EAB308" data-name="Amber" role="menuitem">
+              <span class="item-left"><span class="swatch" style="background:#EAB308;"></span>Amber / Warm Gold</span>
+              <span class="check">✓</span>
+            </button>
+            <button type="button" class="dropdown-item" data-color="#14B8A6" data-name="Teal" role="menuitem">
+              <span class="item-left"><span class="swatch" style="background:#14B8A6;"></span>Teal / Aqua</span>
+              <span class="check">✓</span>
+            </button>
+            <button type="button" class="dropdown-item" data-color="#0EA5E9" data-name="Sky" role="menuitem">
+              <span class="item-left"><span class="swatch" style="background:#0EA5E9;"></span>Sky / Electric Blue</span>
+              <span class="check">✓</span>
+            </button>
+            <button type="button" class="dropdown-item" data-color="#F97316" data-name="Coral" role="menuitem">
+              <span class="item-left"><span class="swatch" style="background:#F97316;"></span>Coral / Warm Orange</span>
+              <span class="check">✓</span>
+            </button>
+            <button type="button" class="dropdown-item" data-color="#EC4899" data-name="Magenta" role="menuitem">
+              <span class="item-left"><span class="swatch" style="background:#EC4899;"></span>Magenta / Hot Pink</span>
+              <span class="check">✓</span>
+            </button>
+            <button type="button" class="dropdown-item" data-color="#8B5CF6" data-name="Purple" role="menuitem">
+              <span class="item-left"><span class="swatch" style="background:#8B5CF6;"></span>Purple / Lavender</span>
+              <span class="check">✓</span>
+            </button>
+            <button type="button" class="dropdown-item" data-color="#84CC16" data-name="Lime" role="menuitem">
+              <span class="item-left"><span class="swatch" style="background:#84CC16;"></span>Lime / Chartreuse</span>
+              <span class="check">✓</span>
+            </button>
+          </div>
         </div>
+      </div>
 
-        <!-- Navigation Pills -->
+      <!-- Row 3: Centered Page Navigation directly below Mode, Background & Highlighter -->
+      <div class="control-row nav-row">
         <div class="pill-group nav-pills" role="group" aria-label="Page Navigation">
           <button type="button" class="pill nav-btn" id="prev-btn" aria-label="Previous Page">← PREVIOUS</button>
           <span class="page-indicator" id="page-indicator">Page 1 of 60</span>
