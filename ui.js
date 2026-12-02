@@ -9,19 +9,25 @@ export class BookUI {
 
     this.categoryPillsEl = document.getElementById('category-pills');
 
-    // Dropdown elements
+    // Mode Dropdown Elements
     this.modeDropdownEl = document.getElementById('mode-dropdown');
     this.modeTriggerEl = document.getElementById('mode-trigger');
     this.modeMenuEl = document.getElementById('mode-menu');
     this.currentModeLabelEl = document.getElementById('current-mode-label');
 
+    // Background Dropdown Elements
     this.bgDropdownEl = document.getElementById('bg-dropdown');
     this.bgTriggerEl = document.getElementById('bg-trigger');
     this.bgMenuEl = document.getElementById('bg-menu');
     this.currentBgSwatchEl = document.getElementById('current-bg-swatch');
     this.currentBgLabelEl = document.getElementById('current-bg-label');
 
-    this.highlighterPillsEl = document.getElementById('highlighter-pills');
+    // Highlighter Dropdown Elements
+    this.highlighterDropdownEl = document.getElementById('highlighter-dropdown');
+    this.highlighterTriggerEl = document.getElementById('highlighter-trigger');
+    this.highlighterMenuEl = document.getElementById('highlighter-menu');
+    this.currentHighlighterSwatchEl = document.getElementById('current-highlighter-swatch');
+    this.currentHighlighterLabelEl = document.getElementById('current-highlighter-label');
 
     this.prevBtn = document.getElementById('prev-btn');
     this.nextBtn = document.getElementById('next-btn');
@@ -50,24 +56,26 @@ export class BookUI {
   }
 
   bindStaticEvents() {
-    // Dropdown Toggle Logic
-    const toggleDropdown = (targetWrap, targetTrigger, otherWrap, otherTrigger) => {
-      const isOpen = targetWrap.classList.contains('open');
-      otherWrap.classList.remove('open');
-      otherTrigger.setAttribute('aria-expanded', 'false');
+    const dropdowns = [
+      { wrap: this.modeDropdownEl, trigger: this.modeTriggerEl },
+      { wrap: this.bgDropdownEl, trigger: this.bgTriggerEl },
+      { wrap: this.highlighterDropdownEl, trigger: this.highlighterTriggerEl }
+    ];
 
-      targetWrap.classList.toggle('open', !isOpen);
-      targetTrigger.setAttribute('aria-expanded', String(!isOpen));
+    const toggleDropdown = (targetWrap, targetTrigger) => {
+      const isOpen = targetWrap.classList.contains('open');
+      this.closeAllDropdowns();
+      if (!isOpen) {
+        targetWrap.classList.add('open');
+        targetTrigger.setAttribute('aria-expanded', 'true');
+      }
     };
 
-    this.modeTriggerEl.addEventListener('click', (e) => {
-      e.stopPropagation();
-      toggleDropdown(this.modeDropdownEl, this.modeTriggerEl, this.bgDropdownEl, this.bgTriggerEl);
-    });
-
-    this.bgTriggerEl.addEventListener('click', (e) => {
-      e.stopPropagation();
-      toggleDropdown(this.bgDropdownEl, this.bgTriggerEl, this.modeDropdownEl, this.modeTriggerEl);
+    dropdowns.forEach(({ wrap, trigger }) => {
+      trigger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleDropdown(wrap, trigger);
+      });
     });
 
     // Close dropdowns on outside click or Escape key
@@ -89,7 +97,7 @@ export class BookUI {
       this.closeAllDropdowns();
     });
 
-    // Background Selection inside Dropdown
+    // Background Selection inside Dropdown ("Background: <Option>")
     this.bgMenuEl.addEventListener('click', (e) => {
       const item = e.target.closest('[data-bg]');
       if (!item) return;
@@ -100,7 +108,7 @@ export class BookUI {
       const hex = item.dataset.bg;
       document.body.style.setProperty('--page-bg', hex);
       this.currentBgSwatchEl.style.backgroundColor = hex;
-      this.currentBgLabelEl.textContent = item.dataset.name;
+      this.currentBgLabelEl.textContent = `Background: ${item.dataset.name}`;
 
       const isDarkBg = hex === '#291c27' || hex === '#1e2736';
       document.body.classList.toggle('dark-paper', isDarkBg);
@@ -108,12 +116,19 @@ export class BookUI {
       this.closeAllDropdowns();
     });
 
-    // Seven Highlighter Colors
-    this.highlighterPillsEl.addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-color]');
-      if (!btn) return;
-      this.setActivePill(this.highlighterPillsEl, btn);
-      this.callbacks.onHighlighterChange(btn.dataset.color);
+    // Highlighter Selection inside Dropdown ("Highlighter: <Option>")
+    this.highlighterMenuEl.addEventListener('click', (e) => {
+      const item = e.target.closest('[data-color]');
+      if (!item) return;
+      e.stopPropagation();
+      this.highlighterMenuEl.querySelectorAll('.dropdown-item').forEach((el) => el.classList.remove('active'));
+      item.classList.add('active');
+
+      const color = item.dataset.color;
+      this.currentHighlighterSwatchEl.style.backgroundColor = color;
+      this.currentHighlighterLabelEl.textContent = `Highlighter: ${item.dataset.name}`;
+      this.callbacks.onHighlighterChange(color);
+      this.closeAllDropdowns();
     });
 
     // NEXT & PREVIOUS Buttons
@@ -145,10 +160,14 @@ export class BookUI {
   }
 
   closeAllDropdowns() {
-    this.modeDropdownEl.classList.remove('open');
-    this.modeTriggerEl.setAttribute('aria-expanded', 'false');
-    this.bgDropdownEl.classList.remove('open');
-    this.bgTriggerEl.setAttribute('aria-expanded', 'false');
+    [
+      [this.modeDropdownEl, this.modeTriggerEl],
+      [this.bgDropdownEl, this.bgTriggerEl],
+      [this.highlighterDropdownEl, this.highlighterTriggerEl]
+    ].forEach(([wrap, trigger]) => {
+      wrap.classList.remove('open');
+      trigger.setAttribute('aria-expanded', 'false');
+    });
   }
 
   bindGridDragEvents() {
@@ -280,7 +299,9 @@ export class BookUI {
     this.rightPageEl.classList.toggle('can-turn', canGoNext);
 
     this.leftPageEl.title = canGoPrev ? 'Tap page to go to previous page' : '';
-    this.rightPageEl.title = canGoNext ? 'Drag across letters to find words, or tap outer edge for next page' : 'Drag across letters to find words';
+    this.rightPageEl.title = canGoNext
+      ? 'Drag across letters to find words, or tap outer edge for next page'
+      : 'Drag across letters to find words';
 
     // Update progress bar
     const totalWords = puzzle.placements.length;
