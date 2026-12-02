@@ -32,6 +32,8 @@ export class BookUI {
     this.prevBtn = document.getElementById('prev-btn');
     this.nextBtn = document.getElementById('next-btn');
     this.pageIndicatorEl = document.getElementById('page-indicator');
+    this.hintBtn = document.getElementById('hint-btn');
+    this.hintBtnWrap = document.getElementById('hint-btn-wrap');
     this.resetBtn = document.getElementById('reset-puzzle-btn');
 
     this.puzzleNumberEl = document.getElementById('puzzle-number');
@@ -134,6 +136,15 @@ export class BookUI {
     // NEXT & PREVIOUS Buttons
     this.prevBtn.addEventListener('click', () => this.callbacks.onPrevPage());
     this.nextBtn.addEventListener('click', () => this.callbacks.onNextPage());
+
+    // HINT Button -> Rising wink emoji + reveal random letter of an unfound word
+    if (this.hintBtn) {
+      this.hintBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        this.spawnRisingWink();
+        this.callbacks.onRequestHint();
+      });
+    }
 
     // Reset Current Puzzle
     this.resetBtn.addEventListener('click', (e) => {
@@ -281,6 +292,43 @@ export class BookUI {
     }, 660);
   }
 
+  spawnRisingWink() {
+    if (!this.hintBtn) return;
+    const rect = this.hintBtn.getBoundingClientRect();
+    const winkEl = document.createElement('span');
+    winkEl.className = 'floating-wink';
+    winkEl.textContent = '😉';
+    winkEl.setAttribute('aria-hidden', 'true');
+
+    const driftX = `${Math.round((Math.random() - 0.5) * 28)}px`;
+    winkEl.style.setProperty('--drift-x', driftX);
+    winkEl.style.left = `${rect.left + rect.width / 2}px`;
+    winkEl.style.top = `${rect.top - 4}px`;
+
+    document.body.appendChild(winkEl);
+
+    winkEl.addEventListener('animationend', () => {
+      winkEl.remove();
+    });
+  }
+
+  revealHintCell(coord) {
+    this.letterGridEl.querySelectorAll('.hinted-cell').forEach((el) => {
+      el.classList.remove('hinted-cell');
+    });
+    if (!coord) return;
+    const cellEl = this.letterGridEl.querySelector(`[data-r="${coord.r}"][data-c="${coord.c}"]`);
+    if (cellEl) {
+      cellEl.classList.add('hinted-cell');
+    }
+  }
+
+  setHintButtonEnabled(enabled) {
+    if (this.hintBtn) {
+      this.hintBtn.disabled = !enabled;
+    }
+  }
+
   renderPuzzle(puzzle, index, total, foundList, activeColor) {
     this.puzzleNumberEl.textContent = `#${puzzle.id}`;
     this.puzzleTitleEl.textContent = puzzle.title;
@@ -298,10 +346,8 @@ export class BookUI {
     this.leftPageEl.classList.toggle('can-turn', canGoPrev);
     this.rightPageEl.classList.toggle('can-turn', canGoNext);
 
-    this.leftPageEl.title = canGoPrev ? 'Tap page to go to previous page' : '';
-    this.rightPageEl.title = canGoNext
-      ? 'Drag across letters to find words, or tap outer edge for next page'
-      : 'Drag across letters to find words';
+    this.leftPageEl.removeAttribute('title');
+    this.rightPageEl.removeAttribute('title');
 
     // Update progress bar
     const totalWords = puzzle.placements.length;
@@ -309,6 +355,8 @@ export class BookUI {
     this.wordsFoundCountEl.textContent = `${foundCount} / ${totalWords}`;
     const pct = totalWords > 0 ? Math.round((foundCount / totalWords) * 100) : 0;
     this.progressFillEl.style.width = `${pct}%`;
+
+    this.setHintButtonEnabled(foundCount < totalWords);
 
     // Render word bank
     const foundMap = new Map(foundList.map((item) => [item.clean, item.color]));
