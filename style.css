@@ -64,7 +64,9 @@ body.light-paper {
   --cell-hover: rgba(0, 0, 0, 0.06);
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -538,6 +540,42 @@ body {
   color: var(--page-muted);
 }
 
+.footer-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.hint-btn-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.hint-btn {
+  background: transparent;
+  border: 1px solid var(--grid-border);
+  color: var(--page-text);
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.22rem 0.58rem;
+  border-radius: 6px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.hint-btn:hover:not(:disabled) {
+  background: var(--cell-hover);
+  transform: translateY(-1px);
+}
+
+.hint-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
 .reset-btn {
   background: transparent;
   border: 1px solid var(--grid-border);
@@ -551,6 +589,41 @@ body {
 
 .reset-btn:hover {
   background: var(--cell-hover);
+}
+
+/* Rising & progressively fading wink emoji */
+.floating-wink {
+  position: fixed;
+  font-size: 1.55rem;
+  line-height: 1;
+  pointer-events: none;
+  z-index: 120;
+  transform: translate(-50%, 0) scale(0.85);
+  animation: meetWinkFloat 3.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.22));
+}
+
+@keyframes meetWinkFloat {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 4px) scale(0.75) rotate(-8deg);
+  }
+  14% {
+    opacity: 1;
+    transform: translate(-50%, -18px) scale(1.12) rotate(6deg);
+  }
+  45% {
+    opacity: 0.85;
+    transform: translate(calc(-50% + var(--drift-x, 12px)), -68px) scale(1.02) rotate(-5deg);
+  }
+  78% {
+    opacity: 0.35;
+    transform: translate(calc(-50% - var(--drift-x, 12px)), -118px) scale(0.95) rotate(4deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -155px) scale(0.85) rotate(0deg);
+  }
 }
 
 /* Right Page Word Search Grid */
@@ -608,6 +681,23 @@ body {
 
 .grid-cell.in-selection {
   transform: scale(1.12);
+}
+
+.grid-cell.hinted-cell {
+  outline: 2.5px solid #f59e0b;
+  outline-offset: -2px;
+  background-color: rgba(245, 158, 11, 0.26);
+  animation: hintPulse 1.4s ease-in-out 2;
+}
+
+@keyframes hintPulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.16);
+  }
 }
 
 .page-number-bottom {
