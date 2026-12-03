@@ -1,6 +1,6 @@
 import { buildPuzzleGrid } from './gridGenerator.js';
 
-const STORAGE_KEY = 'wanderlust_word_search_progress_v2';
+const STORAGE_KEY = 'wanderlust_word_search_progress_v3';
 
 export function buildSinglePuzzle(puzzle, seed = null) {
   const generated = buildPuzzleGrid(puzzle.id, puzzle.words, 15, seed);
@@ -21,7 +21,14 @@ export async function fetchPuzzles(savedState = {}) {
 
   const enrichedPuzzles = data.puzzles.map((puzzle) => {
     const puzzleState = savedState[puzzle.id];
-    const activeSeed = puzzleState?.seed ?? null;
+    const seeds = Array.isArray(puzzleState?.seeds) && puzzleState.seeds.length > 0
+      ? puzzleState.seeds
+      : [null];
+    const activeIndex = Math.min(
+      Math.max(puzzleState?.activeSeedIndex ?? 0, 0),
+      seeds.length - 1
+    );
+    const activeSeed = seeds[activeIndex] ?? null;
     return buildSinglePuzzle(puzzle, activeSeed);
   });
 
