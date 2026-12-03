@@ -1,10 +1,12 @@
 import {
   fetchPuzzles,
   loadSavedProgress,
-  savePuzzleProgress,
-  clearPuzzleProgress
+  savePuzzleState,
+  buildSinglePuzzle
 } from './api.js';
 import { BookUI } from './ui.js';
+
+const MAX_RESHUFFLES = 10;
 
 class WanderlustApp {
   constructor() {
@@ -32,7 +34,7 @@ class WanderlustApp {
 
   async init() {
     try {
-      const data = await fetchPuzzles();
+      const data = await fetchPuzzles(this.progress);
       this.allPuzzles = data.puzzles;
       this.categories = ['All', ...data.categories];
       this.filteredPuzzles = [...this.allPuzzles];
@@ -50,9 +52,20 @@ class WanderlustApp {
     return this.filteredPuzzles[this.currentIndex];
   }
 
-  getCurrentFoundWords() {
+  getCurrentPuzzleState() {
     const puzzle = this.currentPuzzle;
-    return puzzle ? this.progress[puzzle.id] || [] : [];
+    if (!puzzle) return { foundWords: [], reshuffleCount: 0, seed: null };
+    return (
+      this.progress[puzzle.id] || {
+        foundWords: [],
+        reshuffleCount: 0,
+        seed: null
+      }
+    );
+  }
+
+  getCurrentFoundWords() {
+    return this.getCurrentPuzzleState().foundWords || [];
   }
 
   filterByCategory(category) {
@@ -81,8 +94,9 @@ class WanderlustApp {
       puzzle,
       this.currentIndex,
       this.filteredPuzzles.length,
-      this.getCurrentFoundWords(),
-      this.activeHighlighter
+      this.getCurrentPuzzleState(),
+      this.activeHighlighter,
+      MAX_RESHUFFLES
     );
   }
 
@@ -107,7 +121,8 @@ class WanderlustApp {
     const forwardWord = coords.map(({ r, c }) => puzzle.grid[r][c]).join('');
     const backwardWord = forwardWord.split('').reverse().join('');
 
-    const foundList = this.getCurrentFoundWords();
+    const currentState = this.getCurrentPuzzleState();
+    const foundList = currentState.foundWords || [];
     const alreadyFound = new Set(foundList.map((f) => f.clean));
 
     const matchedPlacement = puzzle.placements.find(
@@ -127,8 +142,13 @@ class WanderlustApp {
         }
       ];
 
-      this.progress[puzzle.id] = updatedFound;
-      savePuzzleProgress(puzzle.id, updatedFound);
+      const updatedState = {
+        ...currentState,
+        foundWords: updatedFound
+      };
+
+      this.progress[puzzle.id] = updatedState;
+      savePuzzleState(puzzle.id, updatedState);
       this.renderCurrentSpread();
 
       if (updatedFound.length === puzzle.placements.length) {
@@ -168,10 +188,34 @@ class WanderlustApp {
   resetCurrentPuzzle() {
     const puzzle = this.currentPuzzle;
     if (!puzzle) return;
-    delete this.progress[puzzle.id];
-    clearPuzzleProgress(puzzle.id);
+
+    const currentState = this.getCurrentPuzzleState();
+    const currentCount = currentState.reshuffleCount || 0;
+
+    if (currentCount >= MAX_RESHUFFLES) {
+      this.ui.showToast(`Maximum ${MAX_RESHUFFLES} reshuffles reached for #${puzzle.id}`);
+      return;
+    }
+
+    const nextCount = currentCount + 1;
+    const nextSeed = puzzle.id * 9973 + nextCount * 104729 + Math.floor(Math.random() * 9000);
+    const rebuilt = buildSinglePuzzle(puzzle, nextSeed);
+
+    this.allPuzzles = this.allPuzzles.map((p) => (p.id === puzzle.id ? rebuilt : p));
+    this.filteredPuzzles = this.filteredPuzzles.map((p) => (p.id === puzzle.id ? rebuilt : p));
+
+    const updatedState = {
+      foundWords: [],
+      reshuffleCount: nextCount,
+      seed: nextSeed
+    };
+
+    this.progress[puzzle.id] = updatedState;
+    savePuzzleState(puzzle.id, updatedState);
     this.renderCurrentSpread();
-    this.ui.showToast(`Reset #${puzzle.id}`);
+
+    const remaining = MAX_RESHUFFLES - nextCount;
+    this.ui.showToast(`🔀 Reshuffled #${puzzle.id} (${remaining} left)`);
   }
 
   bindKeyboardNavigation() {
