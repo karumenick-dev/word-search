@@ -1,4 +1,3 @@
-// Seeded PRNG (Mulberry32) so each puzzle #1-#60 always generates the exact same consistent grid
 function createSeededRandom(seed) {
   return function () {
     let t = (seed += 0x6d2b79f5);
@@ -21,12 +20,12 @@ const DIRECTIONS = [
 
 const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 
-export function buildPuzzleGrid(puzzleId, words, size = 15) {
-  const rand = createSeededRandom(puzzleId * 9973);
+export function buildPuzzleGrid(puzzleId, words, size = 15, seedValue = null) {
+  const effectiveSeed = seedValue ?? puzzleId * 9973;
+  const rand = createSeededRandom(effectiveSeed);
   const grid = Array.from({ length: size }, () => Array(size).fill(''));
   const placements = [];
 
-  // Normalize words (strip spaces, hyphens, apostrophes; keep uppercase letters)
   const normalizedWords = words
     .map((raw) => ({
       display: raw,
@@ -83,7 +82,6 @@ export function buildPuzzleGrid(puzzleId, words, size = 15) {
     }
   }
 
-  // Fill remaining cells with seeded random uppercase letters
   for (let r = 0; r < size; r++) {
     for (let c = 0; c < size; c++) {
       if (grid[r][c] === '') {
