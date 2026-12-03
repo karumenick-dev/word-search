@@ -495,6 +495,13 @@ body {
   transition: width 0.35s ease;
 }
 
+.reshuffle-status {
+  margin-top: 0.32rem;
+  font-size: 0.69rem;
+  font-weight: 500;
+  color: var(--page-muted);
+}
+
 .word-bank {
   list-style: none;
   display: grid;
@@ -587,11 +594,16 @@ body {
   cursor: pointer;
 }
 
-.reset-btn:hover {
+.reset-btn:hover:not(:disabled) {
   background: var(--cell-hover);
 }
 
-/* Rising & progressively fading wink emoji */
+.reset-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* Google Meet-style rising & progressively fading wink emoji */
 .floating-wink {
   position: fixed;
   font-size: 1.55rem;
