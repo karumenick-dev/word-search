@@ -2,6 +2,8 @@
   "name": "wanderlust-word-search",
   "version": "1.0.0",
   "description": "Interactive 3D Book Word Search web application based on Wanderlust Word Search by Nicholas Charles",
+  "private": true,
+  "license": "UNLICENSED",
   "scripts": {
     "start": "npx serve ."
   }
