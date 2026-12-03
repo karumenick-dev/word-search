@@ -41,6 +41,7 @@ export class BookUI {
     this.puzzleCategoryLabelEl = document.getElementById('puzzle-category-label');
     this.wordsFoundCountEl = document.getElementById('words-found-count');
     this.progressFillEl = document.getElementById('progress-fill');
+    this.reshuffleStatusEl = document.getElementById('reshuffle-status');
     this.wordBankEl = document.getElementById('word-bank');
     this.rightPageNumEl = document.getElementById('right-page-num');
 
@@ -329,7 +330,11 @@ export class BookUI {
     }
   }
 
-  renderPuzzle(puzzle, index, total, foundList, activeColor) {
+  renderPuzzle(puzzle, index, total, puzzleState, activeColor, maxReshuffles = 10) {
+    const foundList = puzzleState.foundWords || [];
+    const reshuffleCount = puzzleState.reshuffleCount || 0;
+    const remainingReshuffles = Math.max(0, maxReshuffles - reshuffleCount);
+
     this.puzzleNumberEl.textContent = `#${puzzle.id}`;
     this.puzzleTitleEl.textContent = puzzle.title;
     this.puzzleCategoryLabelEl.textContent = `Category: ${puzzle.category} • Drag across letters to highlight`;
@@ -349,12 +354,21 @@ export class BookUI {
     this.leftPageEl.removeAttribute('title');
     this.rightPageEl.removeAttribute('title');
 
-    // Update progress bar
+    // Update progress bar & reshuffle counter
     const totalWords = puzzle.placements.length;
     const foundCount = foundList.length;
     this.wordsFoundCountEl.textContent = `${foundCount} / ${totalWords}`;
     const pct = totalWords > 0 ? Math.round((foundCount / totalWords) * 100) : 0;
     this.progressFillEl.style.width = `${pct}%`;
+
+    if (this.reshuffleStatusEl) {
+      this.reshuffleStatusEl.textContent =
+        `${reshuffleCount}/${maxReshuffles} reshuffles done, you can still reshuffle this puzzle ${remainingReshuffles} ${remainingReshuffles === 1 ? 'time' : 'times'}`;
+    }
+
+    if (this.resetBtn) {
+      this.resetBtn.disabled = remainingReshuffles === 0;
+    }
 
     this.setHintButtonEnabled(foundCount < totalWords);
 
