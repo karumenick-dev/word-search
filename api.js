@@ -1,23 +1,28 @@
 import { buildPuzzleGrid } from './gridGenerator.js';
 
-const STORAGE_KEY = 'wanderlust_word_search_progress_v1';
+const STORAGE_KEY = 'wanderlust_word_search_progress_v2';
 
-export async function fetchPuzzles() {
+export function buildSinglePuzzle(puzzle, seed = null) {
+  const generated = buildPuzzleGrid(puzzle.id, puzzle.words, 15, seed);
+  return {
+    ...puzzle,
+    size: generated.size,
+    grid: generated.grid,
+    placements: generated.placements
+  };
+}
+
+export async function fetchPuzzles(savedState = {}) {
   const response = await fetch('./db.json');
   if (!response.ok) {
     throw new Error(`Failed to load puzzle database (${response.status})`);
   }
   const data = await response.json();
 
-  // Enrich each puzzle with its deterministic 15x15 letter grid and word coordinates
   const enrichedPuzzles = data.puzzles.map((puzzle) => {
-    const generated = buildPuzzleGrid(puzzle.id, puzzle.words, 15);
-    return {
-      ...puzzle,
-      size: generated.size,
-      grid: generated.grid,
-      placements: generated.placements
-    };
+    const puzzleState = savedState[puzzle.id];
+    const activeSeed = puzzleState?.seed ?? null;
+    return buildSinglePuzzle(puzzle, activeSeed);
   });
 
   return {
@@ -36,22 +41,12 @@ export function loadSavedProgress() {
   }
 }
 
-export function savePuzzleProgress(puzzleId, foundWords) {
+export function savePuzzleState(puzzleId, puzzleState) {
   try {
     const all = loadSavedProgress();
-    all[puzzleId] = foundWords;
+    all[puzzleId] = puzzleState;
     localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
   } catch (err) {
-    console.warn('Unable to persist progress:', err);
-  }
-}
-
-export function clearPuzzleProgress(puzzleId) {
-  try {
-    const all = loadSavedProgress();
-    delete all[puzzleId];
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
-  } catch (err) {
-    console.warn('Unable to clear progress:', err);
+    console.warn('Unable to persist puzzle state:', err);
   }
 }
