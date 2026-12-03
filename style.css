@@ -543,6 +543,7 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 0.4rem;
   font-size: 0.68rem;
   color: var(--page-muted);
 }
@@ -550,7 +551,8 @@ body {
 .footer-actions {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.35rem;
+  flex-shrink: 0;
 }
 
 .hint-btn-wrap {
@@ -562,14 +564,14 @@ body {
   background: transparent;
   border: 1px solid var(--grid-border);
   color: var(--page-text);
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   font-weight: 700;
-  padding: 0.22rem 0.58rem;
+  padding: 0.2rem 0.5rem;
   border-radius: 6px;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 0.25rem;
+  gap: 0.22rem;
   transition: background-color 0.15s ease, transform 0.15s ease;
 }
 
@@ -583,23 +585,31 @@ body {
   cursor: default;
 }
 
-.reset-btn {
+.reshuffle-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+}
+
+.reshuffle-btn {
   background: transparent;
   border: 1px solid var(--grid-border);
   color: var(--page-text);
-  font-size: 0.68rem;
+  font-size: 0.64rem;
   font-weight: 600;
-  padding: 0.22rem 0.5rem;
+  padding: 0.2rem 0.45rem;
   border-radius: 6px;
   cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease;
 }
 
-.reset-btn:hover:not(:disabled) {
+.reshuffle-btn:hover:not(:disabled) {
   background: var(--cell-hover);
 }
 
-.reset-btn:disabled {
-  opacity: 0.45;
+.reshuffle-btn:disabled {
+  opacity: 0.4;
   cursor: default;
 }
 
