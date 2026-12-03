@@ -443,7 +443,7 @@ export class BookUI {
     this.renderHighlights(puzzle.size, foundList, [], activeColor);
   }
 
-  renderHighlights(gridSize, foundList, activeSelectionCoords, activeColor) {
+renderHighlights(gridSize, foundList, activeSelectionCoords, activeColor) {
     this.letterGridEl.querySelectorAll('.in-selection').forEach((el) => {
       el.classList.remove('in-selection');
     });
@@ -454,6 +454,7 @@ export class BookUI {
     });
 
     this.highlightLayerEl.setAttribute('viewBox', `0 0 ${gridSize * 100} ${gridSize * 100}`);
+    this.highlightLayerEl.setAttribute('preserveAspectRatio', 'none');
     this.highlightLayerEl.innerHTML = '';
 
     const drawStroke = (coords, color, opacity = 0.42) => {
@@ -472,7 +473,7 @@ export class BookUI {
       line.setAttribute('x2', x2);
       line.setAttribute('y2', y2);
       line.setAttribute('stroke', color);
-      line.setAttribute('stroke-width', '74');
+      line.setAttribute('stroke-width', '84');
       line.setAttribute('stroke-linecap', 'round');
       line.setAttribute('stroke-opacity', String(opacity));
       this.highlightLayerEl.appendChild(line);
