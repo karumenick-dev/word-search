@@ -1,7 +1,7 @@
 {
-  "name": "wanderlust-word-search",
+  "name": "atlas-word-search",
   "version": "1.0.0",
-  "description": "Interactive 3D Book Word Search web application based on Wanderlust Word Search by Nicholas Charles",
+  "description": "Atlas Word Search: an interactive 3D book web app based on Wanderlust Word Search by Nicholas Charles",
   "private": true,
   "license": "UNLICENSED",
   "scripts": {
