@@ -20,27 +20,12 @@ const DIRECTIONS = [
 
 const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 
-export function buildPuzzleGrid(puzzleId, words, size = 15, seedValue = null) {
-  const effectiveSeed = seedValue ?? puzzleId * 9973;
-  const rand = createSeededRandom(effectiveSeed);
+function placeWords(normalizedWords, size, rand) {
   const grid = Array.from({ length: size }, () => Array(size).fill(''));
   const placements = [];
 
-  const normalizedWords = words
-    .map((raw) => ({
-      display: raw,
-      clean: raw
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .replace(/[^A-Za-z]/g, '')
-        .toUpperCase()
-    }))
-    .sort((a, b) => b.clean.length - a.clean.length);
-
   for (const wordObj of normalizedWords) {
     const word = wordObj.clean;
-    if (word.length > size) continue;
-
     let placed = false;
     const shuffledDirs = [...DIRECTIONS].sort(() => rand() - 0.5);
 
@@ -80,6 +65,35 @@ export function buildPuzzleGrid(puzzleId, words, size = 15, seedValue = null) {
         placed = true;
       }
     }
+  }
+
+  return { grid, placements };
+}
+
+// minSize is the smallest grid; it grows to fit the longest word.
+export function buildPuzzleGrid(puzzleId, words, minSize = 15, seedValue = null) {
+  const effectiveSeed = seedValue ?? puzzleId * 9973;
+  const rand = createSeededRandom(effectiveSeed);
+
+  const normalizedWords = words
+    .map((raw) => ({
+      display: raw,
+      clean: raw
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^A-Za-z]/g, '')
+        .toUpperCase()
+    }))
+    .sort((a, b) => b.clean.length - a.clean.length);
+
+  const size = Math.max(minSize, ...normalizedWords.map((w) => w.clean.length));
+  let grid;
+  let placements;
+
+  // Start the grid again until every word has been placed
+  for (let build = 0; build < 500; build++) {
+    ({ grid, placements } = placeWords(normalizedWords, size, rand));
+    if (placements.length === normalizedWords.length) break;
   }
 
   for (let r = 0; r < size; r++) {
