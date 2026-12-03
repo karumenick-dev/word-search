@@ -34,7 +34,8 @@ export class BookUI {
     this.pageIndicatorEl = document.getElementById('page-indicator');
     this.hintBtn = document.getElementById('hint-btn');
     this.hintBtnWrap = document.getElementById('hint-btn-wrap');
-    this.resetBtn = document.getElementById('reset-puzzle-btn');
+    this.prevReshuffleBtn = document.getElementById('prev-reshuffle-btn');
+    this.nextReshuffleBtn = document.getElementById('next-reshuffle-btn');
 
     this.puzzleNumberEl = document.getElementById('puzzle-number');
     this.puzzleTitleEl = document.getElementById('puzzle-title');
@@ -134,7 +135,7 @@ export class BookUI {
       this.closeAllDropdowns();
     });
 
-    // NEXT & PREVIOUS Buttons
+    // NEXT & PREVIOUS Page Buttons
     this.prevBtn.addEventListener('click', () => this.callbacks.onPrevPage());
     this.nextBtn.addEventListener('click', () => this.callbacks.onNextPage());
 
@@ -147,11 +148,20 @@ export class BookUI {
       });
     }
 
-    // Reset Current Puzzle
-    this.resetBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      this.callbacks.onResetPuzzle();
-    });
+    // PREVIOUS & NEXT Reshuffle Buttons
+    if (this.prevReshuffleBtn) {
+      this.prevReshuffleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        this.callbacks.onPrevReshuffle();
+      });
+    }
+
+    if (this.nextReshuffleBtn) {
+      this.nextReshuffleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        this.callbacks.onNextReshuffle();
+      });
+    }
 
     // Tap / Click Left Page -> Previous Page (only when turn is available)
     this.leftPageEl.addEventListener('click', (e) => {
@@ -331,9 +341,18 @@ export class BookUI {
   }
 
   renderPuzzle(puzzle, index, total, puzzleState, activeColor, maxReshuffles = 10) {
-    const foundList = puzzleState.foundWords || [];
-    const reshuffleCount = puzzleState.reshuffleCount || 0;
-    const remainingReshuffles = Math.max(0, maxReshuffles - reshuffleCount);
+    const seeds = Array.isArray(puzzleState.seeds) && puzzleState.seeds.length > 0
+      ? puzzleState.seeds
+      : [null];
+    const activeSeedIndex = Math.min(
+      Math.max(puzzleState.activeSeedIndex ?? 0, 0),
+      seeds.length - 1
+    );
+    const totalCreatedReshuffles = Math.max(0, seeds.length - 1);
+    const remainingNewReshuffles = Math.max(0, maxReshuffles - totalCreatedReshuffles);
+
+    const foundByIndex = puzzleState.foundByIndex || {};
+    const foundList = foundByIndex[activeSeedIndex] || [];
 
     this.puzzleNumberEl.textContent = `#${puzzle.id}`;
     this.puzzleTitleEl.textContent = puzzle.title;
@@ -354,7 +373,7 @@ export class BookUI {
     this.leftPageEl.removeAttribute('title');
     this.rightPageEl.removeAttribute('title');
 
-    // Update progress bar & reshuffle counter
+    // Update progress bar & reshuffle status
     const totalWords = puzzle.placements.length;
     const foundCount = foundList.length;
     this.wordsFoundCountEl.textContent = `${foundCount} / ${totalWords}`;
@@ -362,12 +381,23 @@ export class BookUI {
     this.progressFillEl.style.width = `${pct}%`;
 
     if (this.reshuffleStatusEl) {
-      this.reshuffleStatusEl.textContent =
-        `${reshuffleCount}/${maxReshuffles} reshuffles done, you can still reshuffle this puzzle ${remainingReshuffles} ${remainingReshuffles === 1 ? 'time' : 'times'}`;
+      if (totalCreatedReshuffles >= maxReshuffles && activeSeedIndex >= maxReshuffles) {
+        this.reshuffleStatusEl.textContent =
+          `${maxReshuffles}/${maxReshuffles} reshuffles done, you've reached the end of your reshuffles!`;
+      } else {
+        this.reshuffleStatusEl.textContent =
+          `${activeSeedIndex}/${maxReshuffles} reshuffles done, you can still reshuffle this puzzle ${remainingNewReshuffles} ${remainingNewReshuffles === 1 ? 'time' : 'times'}`;
+      }
     }
 
-    if (this.resetBtn) {
-      this.resetBtn.disabled = remainingReshuffles === 0;
+    if (this.prevReshuffleBtn) {
+      this.prevReshuffleBtn.disabled = activeSeedIndex <= 0;
+    }
+
+    if (this.nextReshuffleBtn) {
+      const canStepForwardExisting = activeSeedIndex < seeds.length - 1;
+      const canCreateNew = totalCreatedReshuffles < maxReshuffles;
+      this.nextReshuffleBtn.disabled = !canStepForwardExisting && !canCreateNew;
     }
 
     this.setHintButtonEnabled(foundCount < totalWords);
