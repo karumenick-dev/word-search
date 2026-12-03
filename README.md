@@ -1,24 +1,48 @@
 # Wanderlust Word Search — Interactive 3D Book Edition
 
-An interactive front-end web application transforming Nicholas Charles's *Wanderlust Word Search* into a tactile 3D book experience[cite: 1].
+An interactive web app that turns Nicholas Charles's *Wanderlust Word Search* into a 3D book. Built with plain HTML, CSS, and JavaScript (ES modules), with no build step.
 
 ## Features
-- **3D Interactive Book Format:** Smooth CSS 3D perspective page-turning animations triggered either by tapping/clicking the left or right book pages or using the `PREVIOUS` / `NEXT` pills and arrow keys.
-- **60 Global Puzzles Across 10 Categories:** Filter instantaneously using category pills (`All`, `Countries`, `Cities`, `Landmarks`, `Dishes`, `Wildlife`, `Festivals`, `Languages`, `Beaches`, `Mountains`, `Lakes`)[cite: 2, 5, 11, 17, 23, 29, 35, 41, 47, 53, 59].
-- **Desktop & Mobile Touch Drag Highlighting:** Uses unified Pointer Events (`pointerdown`, `pointermove`, `pointerup`) with `touch-action: none` so desktop users can drag with a mouse/trackpad and mobile users can drag smoothly with a finger across horizontal, vertical, and diagonal paths[cite: 3].
-- **7 Custom Highlighter Pills:**
-  - Amber / Warm Gold (`#EAB308`)
-  - Teal / Aqua (`#14B8A6`)
-  - Sky / Electric Blue (`#0EA5E9`)
-  - Coral / Warm Orange (`#F97316`)
-  - Magenta / Hot Pink (`#EC4899`)
-  - Purple / Lavender (`#8B5CF6`)
-  - Lime / Chartreuse (`#84CC16`)
-- **3 Interface Modes & 4 Paper Backgrounds:** Switch between `Light`, `Dark`, and `Sepia` UI modes alongside `Shore Sand` (`#e8e1d5`), `Mulberry Dusk` (`#291c27`), `Morning Mist` (`#dce3db`), and `Evening Blue` (`#1e2736`) book pages with automatic text contrast adaptation.
-- **Auto-Saved Passport Progress:** Found words and their chosen highlighter colors persist in `localStorage`.
+
+- **60 puzzles in 10 categories:** Countries, Cities, Landmarks, Dishes, Wildlife, Festivals, Languages, Beaches, Mountains and Lakes, with category pills to filter them (or show `All`).
+- **3D page turning:** Use the `PREVIOUS` / `NEXT` pills, the left and right arrow keys, or tap the left page (back) or the margins of the right page (forward).
+- **Drag to highlight:** Works with a mouse, trackpad, or finger. Words can run horizontally, vertically, or diagonally, in either direction, on a grid of at least 15 × 15 that grows to fit long words. Every puzzle has 12 words.
+- **Hints:** `😉 HINT` marks one letter of a word you haven't found and names the word.
+- **Reshuffles:** Rearrange each puzzle's grid up to 10 times, and step back and forth between versions. Each version keeps its own found words.
+- **Progress tracking:** A progress bar and word list show what you've found.
+- **7 highlighter colours:** Amber, Teal, Sky, Coral, Magenta, Purple and Lime.
+- **3 interface modes:** Light, Dark and Sepia.
+- **4 page backgrounds:** Shore Sand, Mulberry Dusk, Morning Mist and Evening Blue, with text colour that adjusts to suit.
+- **Responsive layout:** The book pages stack vertically on screens 860px wide or narrower.
+
+## Saved Progress
+
+Found words, their highlight colours, and your reshuffles are saved in the browser's `localStorage`. They stay on that browser and device. Your mode, background, highlighter, and current page reset when the page reloads.
 
 ## Running Locally
-Because `api.js` fetches `db.json` via ES Modules, serve the folder over HTTP:
+
+The app loads ES modules and fetches `db.json`, so it must be served over HTTP. Opening `index.html` directly from disk won't work.
+
+With [Node.js](https://nodejs.org/) installed, run this in the project folder:
 
 ```bash
-npx serve .
+npm start
+```
+
+This runs `npx serve .`. Open the address it prints. The VS Code Live Server extension works too.
+
+## Project Structure
+
+| File | Purpose |
+| --- | --- |
+| `index.html` | Page layout and controls |
+| `style.css` | Themes, book design, animations and responsive layout |
+| `main.js` | App state: navigation, word matching, hints and reshuffles |
+| `ui.js` | Rendering and user interaction |
+| `api.js` | Loads puzzle data and saves progress |
+| `gridGenerator.js` | Builds each letter grid from a seed |
+| `db.json` | Puzzle titles, categories and word lists |
+
+## License
+
+Copyright (c) 2026 karumenick-dev. All rights reserved. This is not open-source software: you may not copy, modify, or reuse the code without written permission. See [LICENSE](LICENSE).
