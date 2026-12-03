@@ -1,6 +1,6 @@
 import { buildPuzzleGrid } from './gridGenerator.js';
 
-const STORAGE_KEY = 'wanderlust_word_search_progress_v3';
+const STORAGE_KEY = 'wanderlust_word_search_progress_v4';
 
 export function buildSinglePuzzle(puzzle, seed = null) {
   const generated = buildPuzzleGrid(puzzle.id, puzzle.words, 15, seed);
