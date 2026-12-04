@@ -123,6 +123,10 @@ body {
   text-align: center;
 }
 
+[data-theme="dark"] .tap-hint {
+  color: #cbd5e1;
+}
+
 .pill-group {
   display: flex;
   flex-wrap: wrap;
