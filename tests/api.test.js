@@ -63,7 +63,7 @@ test('loadSavedProgress and savePuzzleState persist and safely handle corrupt JS
   assert.deepEqual(loaded[3], state);
 
   // Corrupt JSON fallback
-  storage.setItem('wanderlust_word_search_progress_v4', '{not-valid-json');
+  storage.setItem('wanderlust_word_search_progress_v5', '{not-valid-json');
   assert.deepEqual(loadSavedProgress(), {});
 });
 
