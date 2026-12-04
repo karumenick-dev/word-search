@@ -223,32 +223,37 @@
     <p>Each theme visits North America, South America, Europe, Asia, Africa, and Oceania. Drag across the letters to find 12 hidden words in every puzzle, ask for a hint when you're stuck, <br>or reshuffle the grid and play again.</p>
   </section>
 
-  <!-- Support: bottom-right corner on wide screens, below the text on smaller ones -->
-  <details class="support" id="support">
-    <summary class="pill">Support</summary>
-    <div class="support-panel">
-      <p>Atlas Word Search: Free Online Geography Puzzles</p>
+  <!-- Support: corner button that opens a centred card -->
+  <div class="support">
+    <button type="button" class="pill" id="support-open" aria-haspopup="dialog">Support</button>
+  </div>
+  <dialog class="support-dialog" id="support-dialog" aria-labelledby="support-title">
+    <div class="support-card">
+      <button type="button" class="support-close" id="support-close" aria-label="Close">×</button>
+      <p class="support-eyebrow">About this space</p>
+      <h2 id="support-title">Atlas Word Search</h2>
+      <p>Free online geography puzzles, made for curious minds.</p>
+      <p class="support-flow">If you'd like to show support for the developer, <br>you may choose to do so using the Ko-fi link below.</p>
 
       <!-- AT LAUNCH: replace the next line with
            <p>Questions or feedback? <a href="mailto:YOUR-EMAIL">YOUR-EMAIL</a></p> -->
-      <p>Questions or feedback? Email address coming soon.</p>
+      <p>Questions or feedback?<br>Email address coming soon.</p>
 
-      <p>If you'd like to show support for the developer, you may choose to do so using the Ko-fi link below.</p>
-
-      <!-- AT LAUNCH: replace the next line with
-           <p><a href="https://ko-fi.com/YOUR-USERNAME" target="_blank" rel="noopener noreferrer">Give on Ko-fi</a></p> -->
-      <p><a href="https://ko-fi.com/nicholascharles27" target="_blank" rel="noopener noreferrer">Support on Ko-fi</a></p>
+      <hr>
+      <a class="kofi-pill" href="https://ko-fi.com/nicholascharles27" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">☕</span> Support on Ko-fi</a>
+      <p class="support-note">100% ad-free · Voluntary support via Ko-fi</p>
     </div>
-  </details>
+  </dialog>
   <script>
-    // Close the Support box on an outside click or the Escape key
-    const support = document.getElementById('support');
-    document.addEventListener('click', (e) => {
-      if (!support.contains(e.target)) support.open = false;
-    }, true);
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') support.open = false;
+    const supportDialog = document.getElementById('support-dialog');
+    document.getElementById('support-open').addEventListener('click', () => supportDialog.showModal());
+    document.getElementById('support-close').addEventListener('click', () => supportDialog.close());
+    // Clicking the dimmed area outside the card closes it
+    supportDialog.addEventListener('click', (e) => {
+      if (e.target === supportDialog) supportDialog.close();
     });
+    // Arrow keys should not turn pages behind the open card
+    supportDialog.addEventListener('keydown', (e) => e.stopPropagation());
   </script>
 
   <!-- Toast Notification -->
