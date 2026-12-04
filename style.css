@@ -953,3 +953,60 @@ body {
     display: none;
   }
 }
+
+/* Support button and box */
+.support {
+  position: fixed;
+  right: 0.9rem;
+  bottom: 0.9rem;
+  z-index: 90;
+}
+
+.support summary {
+  list-style: none;
+}
+
+.support summary::-webkit-details-marker {
+  display: none;
+}
+
+.support-panel {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  width: min(270px, calc(100vw - 2rem));
+  padding: 0.9rem 1rem;
+  background: var(--menu-bg);
+  color: var(--pill-text);
+  border: 1px solid var(--pill-border);
+  border-radius: 12px;
+  box-shadow: var(--menu-shadow);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.support-panel p + p {
+  margin-top: 0.6rem;
+}
+
+.support-panel a {
+  color: inherit;
+  font-weight: 700;
+}
+
+/* Not enough side room: sit below the text so it never covers the book */
+@media (max-width: 1279px) {
+  .support {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: max-content;
+    margin: 0 auto 1.5rem;
+  }
+
+  .support-panel {
+    right: 50%;
+    transform: translateX(50%);
+  }
+}
