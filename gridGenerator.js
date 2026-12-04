@@ -27,7 +27,13 @@ function placeWords(normalizedWords, size, rand) {
   for (const wordObj of normalizedWords) {
     const word = wordObj.clean;
     let placed = false;
-    const shuffledDirs = [...DIRECTIONS].sort(() => rand() - 0.5);
+    // Fisher-Yates shuffle: the same seed always gives the same order.
+    // (sort() with a random comparison does not guarantee that.)
+    const shuffledDirs = [...DIRECTIONS];
+    for (let i = shuffledDirs.length - 1; i > 0; i--) {
+      const j = Math.floor(rand() * (i + 1));
+      [shuffledDirs[i], shuffledDirs[j]] = [shuffledDirs[j], shuffledDirs[i]];
+    }
 
     for (let attempt = 0; attempt < 250 && !placed; attempt++) {
       const [dr, dc] = shuffledDirs[attempt % shuffledDirs.length];
