@@ -943,3 +943,13 @@ body {
   font-size: 0.9rem;
   margin-bottom: 0.6rem;
 }
+
+.page-intro h1 {
+  text-wrap: balance;
+}
+
+@media (max-width: 480px) {
+  .page-intro br {
+    display: none;
+  }
+}
