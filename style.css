@@ -116,6 +116,7 @@ body {
 }
 
 .tap-hint {
+  margin-top: 0.16rem;
   font-size: 0.69rem;
   font-weight: 500;
   color: var(--page-muted);
