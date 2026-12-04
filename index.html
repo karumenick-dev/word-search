@@ -222,6 +222,34 @@
     <p>Each theme visits North America, South America, Europe, Asia, Africa, and Oceania. Drag across the letters to find 12 hidden words in every puzzle, ask for a hint when you're stuck, <br>or reshuffle the grid and play again.</p>
   </section>
 
+  <!-- Support: bottom-right corner on wide screens, below the text on smaller ones -->
+  <details class="support" id="support">
+    <summary class="pill">Support</summary>
+    <div class="support-panel">
+      <p>Atlas Word Search is free to play and ad-free.</p>
+
+      <!-- AT LAUNCH: replace the next line with
+           <p>Questions or feedback? <a href="mailto:YOUR-EMAIL">YOUR-EMAIL</a></p> -->
+      <p>Questions or feedback? Email address coming soon.</p>
+
+      <p>If you'd like to chip in, that's lovely, but it's completely voluntary. Every puzzle stays free either way.</p>
+
+      <!-- AT LAUNCH: replace the next line with
+           <p><a href="https://ko-fi.com/YOUR-USERNAME" target="_blank" rel="noopener noreferrer">Give on Ko-fi</a></p> -->
+      <p>Ko-fi link coming soon.</p>
+    </div>
+  </details>
+  <script>
+    // Close the Support box on an outside click or the Escape key
+    const support = document.getElementById('support');
+    document.addEventListener('click', (e) => {
+      if (!support.contains(e.target)) support.open = false;
+    }, true);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') support.open = false;
+    });
+  </script>
+
   <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
