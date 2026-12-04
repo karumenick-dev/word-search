@@ -8,7 +8,7 @@ import { BookUI } from './ui.js';
 
 const MAX_RESHUFFLES = 10;
 
-class WanderlustApp {
+export class WanderlustApp {
   constructor() {
     this.allPuzzles = [];
     this.filteredPuzzles = [];
