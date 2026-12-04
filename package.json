@@ -6,5 +6,6 @@
   "license": "UNLICENSED",
   "scripts": {
     "start": "npx serve ."
-  }
+  },
+  "type": "module"
 }
