@@ -957,7 +957,7 @@ body {
   }
 }
 
-/* Support button and box */
+/* Support corner button */
 .support {
   position: fixed;
   right: 0.9rem;
@@ -965,51 +965,114 @@ body {
   z-index: 90;
 }
 
-.support summary {
-  list-style: none;
-}
-
-.support summary::-webkit-details-marker {
-  display: none;
-}
-
-.support-panel {
-  position: absolute;
-  right: 0;
-  bottom: calc(100% + 8px);
-  width: min(270px, calc(100vw - 2rem));
-  padding: 0.9rem 1rem;
-  background: var(--menu-bg);
-  color: var(--pill-text);
-  border: 1px solid var(--pill-border);
-  border-radius: 12px;
-  box-shadow: var(--menu-shadow);
-  font-size: 0.8rem;
-  line-height: 1.5;
-  text-align: left;
-}
-
-.support-panel p + p {
-  margin-top: 0.6rem;
-}
-
-.support-panel a {
-  color: inherit;
-  font-weight: 700;
-}
-
 /* Not enough side room: sit below the text so it never covers the book */
 @media (max-width: 1279px) {
   .support {
-    position: relative;
-    right: auto;
-    bottom: auto;
+    position: static;
     width: max-content;
     margin: 0 auto 1.5rem;
   }
+}
 
-  .support-panel {
-    right: 50%;
-    transform: translateX(50%);
+/* Centred Support card */
+.support-dialog {
+  margin: auto;
+  width: min(530px, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  border: 1px solid var(--pill-border);
+  border-radius: 20px;
+  background: var(--menu-bg);
+  color: var(--pill-text);
+  box-shadow: var(--menu-shadow);
+}
+
+.support-dialog::backdrop {
+  background: rgba(8, 8, 12, 0.75);
+  backdrop-filter: blur(4px);
+}
+
+.support-card {
+  position: relative;
+  padding: 2.2rem 1.5rem 1.8rem;
+  text-align: center;
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.support-card p + p {
+  margin-top: 0.9rem;
+}
+
+.support-card .support-eyebrow {
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.65;
+}
+
+.support-card h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.6rem;
+  margin: 0.2rem 0 1rem;
+}
+
+.support-card a {
+  color: inherit;
+}
+
+.support-close {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  border: 1px solid var(--pill-border);
+  background: transparent;
+  color: inherit;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.support-card hr {
+  width: 72px;
+  margin: 1.4rem auto;
+  border: none;
+  border-top: 1px solid var(--pill-border);
+}
+
+.support-card .kofi-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem 1.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--pill-active-border);
+  background: var(--pill-active-bg);
+  color: var(--pill-active-text);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+  transition: transform 0.15s ease;
+}
+
+.support-card .kofi-pill:hover {
+  transform: translateY(-2px);
+}
+
+.support-card .support-note {
+  margin-top: 0.8rem;
+  font-size: 0.75rem;
+  opacity: 0.65;
+}
+
+/* Let the text wrap naturally on phones */
+@media (max-width: 480px) {
+  .support-flow br {
+    display: none;
   }
 }
