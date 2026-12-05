@@ -163,19 +163,25 @@ export class BookUI {
       });
     }
 
-    // Tap / Click Left Page -> Previous Page (only when turn is available)
-    this.leftPageEl.addEventListener('click', (e) => {
-      if (!this.leftPageEl.classList.contains('can-turn')) return;
-      if (e.target.closest('button') || e.target.closest('.word-bank')) return;
-      this.callbacks.onPrevPage();
-    });
+    // Tap left/right page edges horizontally on both desktop and stacked mobile views
+    const handlePageEdgeTap = (e, pageEl) => {
+      if (e.target.closest('button') || e.target.closest('.word-bank') || e.target.closest('.grid-wrapper')) {
+        return;
+      }
 
-    // Tap / Click Right Page margins -> Next Page (only when turn is available)
-    this.rightPageEl.addEventListener('click', (e) => {
-      if (!this.rightPageEl.classList.contains('can-turn')) return;
-      if (e.target.closest('.grid-wrapper')) return;
-      this.callbacks.onNextPage();
-    });
+      const rect = pageEl.getBoundingClientRect();
+      const relX = e.clientX - rect.left;
+      const edgeThreshold = rect.width * 0.18;
+
+      if (relX <= edgeThreshold && this.leftPageEl.classList.contains('can-turn')) {
+        this.callbacks.onPrevPage();
+      } else if (relX >= rect.width - edgeThreshold && this.rightPageEl.classList.contains('can-turn')) {
+        this.callbacks.onNextPage();
+      }
+    };
+
+    this.leftPageEl.addEventListener('click', (e) => handlePageEdgeTap(e, this.leftPageEl));
+    this.rightPageEl.addEventListener('click', (e) => handlePageEdgeTap(e, this.rightPageEl));
 
     // Unified Pointer Events for Desktop Mouse Drag & Mobile Touch Drag
     this.bindGridDragEvents();
@@ -443,7 +449,7 @@ export class BookUI {
     this.renderHighlights(puzzle.size, foundList, [], activeColor);
   }
 
-renderHighlights(gridSize, foundList, activeSelectionCoords, activeColor) {
+  renderHighlights(gridSize, foundList, activeSelectionCoords, activeColor) {
     this.letterGridEl.querySelectorAll('.in-selection').forEach((el) => {
       el.classList.remove('in-selection');
     });
