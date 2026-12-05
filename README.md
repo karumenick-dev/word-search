@@ -1,4 +1,4 @@
-# Atlas Word Search — Interactive 3D Book Edition
+# Travel Word Search — Interactive 3D Book Edition
 
 An interactive web app that presents geography word search puzzles as a 3D book, based on Nicholas Charles's *Wanderlust Word Search*. Built with plain HTML, CSS, and JavaScript (ES modules), with no build step.
 
@@ -36,7 +36,7 @@ This runs `npx serve .`. Open the address it prints. The VS Code Live Server ext
 | File | Purpose |
 | --- | --- |
 | `index.html` | Page layout and controls |
-| `style.css` | Themes, book design, animations and responsive layout |
+| `style.css` | Themes, book design, animations, and responsive layout |
 | `main.js` | App state: navigation, word matching, hints and reshuffles |
 | `ui.js` | Rendering and user interaction |
 | `api.js` | Loads puzzle data and saves progress |
