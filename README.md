@@ -1,4 +1,4 @@
-# Travel Word Search — Interactive 3D Book Edition
+# Traveler Word Search — Interactive 3D Book Edition
 
 An interactive web app that presents geography word search puzzles as a 3D book, based on Nicholas Charles's *Wanderlust Word Search*. Built with plain HTML, CSS, and JavaScript (ES modules), with no build step.
 
