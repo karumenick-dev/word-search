@@ -992,40 +992,9 @@ body {
   }
 }
 
-/* Links to the category and puzzle pages in /puzzles/ */
-.browse-puzzles {
-  max-width: 720px;
-  margin: 0 auto;
-  padding: 0 1rem 3.5rem;
-  text-align: center;
-}
-
-.browse-puzzles h2 {
-  font-family: 'Playfair Display', Georgia, serif;
-  font-size: 1.1rem;
-  margin-bottom: 0.7rem;
-}
-
-.browse-puzzles ul {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.45rem;
-  margin-bottom: 0.9rem;
-  list-style: none;
-}
-
-.browse-puzzles a.pill {
+/* Category pills are links to the topic pages */
+#category-pills a.pill {
   text-decoration: none;
-}
-
-.browse-puzzles p {
-  font-size: 0.85rem;
-}
-
-.browse-puzzles p a {
-  color: inherit;
-  font-weight: 600;
 }
 
 /* Support corner button */

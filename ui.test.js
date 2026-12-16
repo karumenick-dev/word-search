@@ -237,7 +237,7 @@ function setupDOM() {
 
 test('computeStraightLine returns horizontal, vertical, and 45-degree diagonal paths and rejects non-straight lines', async () => {
   setupDOM();
-  const { BookUI } = await import('../ui.js');
+  const { BookUI } = await import('./ui.js');
   const ui = new BookUI({});
 
   assert.deepEqual(ui.computeStraightLine({ r: 2, c: 1 }, { r: 2, c: 4 }), [
@@ -258,7 +258,7 @@ test('computeStraightLine returns horizontal, vertical, and 45-degree diagonal p
 
 test('renderPuzzle updates counters, navigation state, word bank, and grid cells', async () => {
   const { byId } = setupDOM();
-  const { BookUI } = await import('../ui.js');
+  const { BookUI } = await import('./ui.js');
   const ui = new BookUI({});
 
   const puzzle = {
@@ -308,7 +308,7 @@ test('renderPuzzle updates counters, navigation state, word bank, and grid cells
 
 test('dropdown toggles and closes on Escape, and revealHintCell marks target cell', async () => {
   const { byId, docListeners } = setupDOM();
-  const { BookUI } = await import('../ui.js');
+  const { BookUI } = await import('./ui.js');
   const ui = new BookUI({});
 
   const modeWrap = byId.get('mode-dropdown');

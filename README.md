@@ -21,7 +21,7 @@ Found words, their highlight colours, and your reshuffles are saved in the brows
 
 ## Puzzle Pages (SEO)
 
-The game is a single page, so search engines would only see one URL. To give each puzzle its own indexable page, `scripts/build-pages.js` generates:
+The game is a single page, so search engines would only see one URL. To give each puzzle its own indexable page, `build-pages.js` generates:
 
 - `puzzles/<name>-word-search/`: one page per puzzle (60), with a written intro, the word list, a printable grid, an answer key, links to related puzzles, and a **Play this puzzle online** button that opens the game at `/?puzzle=<number>`
 - `puzzles/<category>-word-search/`: one page per category (10)
@@ -60,7 +60,7 @@ This runs `npx serve .`. Open the address it prints. The VS Code Live Server ext
 | `gridGenerator.js` | Builds each letter grid from a seed |
 | `db.json` | Puzzle titles, categories and word lists |
 | `puzzle-content.json` | Written intro text for every puzzle and category page |
-| `scripts/build-pages.js` | Generates the `puzzles/` pages and `sitemap.xml` |
+| `build-pages.js` | Generates the `puzzles/` pages and `sitemap.xml` |
 | `pages.css` | Styles for the generated pages |
 | `puzzles/`, `sitemap.xml` | Generated output (run `npm run build`) |
 | `robots.txt` | Allows crawling and points to the sitemap |

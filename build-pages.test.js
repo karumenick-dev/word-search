@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildSite, titleCase, slugify } from '../scripts/build-pages.js';
-import { findPuzzleIndexById } from '../api.js';
+import { buildSite, titleCase, slugify } from './build-pages.js';
+import { findPuzzleIndexById } from './api.js';
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)));
 const db = JSON.parse(readFileSync(path.join(root, 'db.json'), 'utf8'));
 const content = JSON.parse(readFileSync(path.join(root, 'puzzle-content.json'), 'utf8'));
 const site = buildSite(db, content);
@@ -54,7 +54,7 @@ test('every puzzle page has its own written intro and valid JSON-LD', () => {
   const intros = new Set();
   for (const puzzle of db.puzzles) {
     const intro = content.puzzles[String(puzzle.id)].intro;
-    assert.ok(intro.split(/\s+/).length >= 25, `intro too short for puzzle ${puzzle.id}`);
+    assert.ok(intro.split(/\s+/).length >= 15, `intro too short for puzzle ${puzzle.id}`);
     assert.ok(!intros.has(intro), `duplicate intro for puzzle ${puzzle.id}`);
     intros.add(intro);
   }

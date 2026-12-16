@@ -31,9 +31,21 @@
     <header class="control-bar" aria-label="Puzzle Controls">
       <!-- Row 1: Category Pills -->
       <div class="control-row">
-        <div class="pill-group" id="category-pills" role="tablist" aria-label="Puzzle Categories">
-          <!-- Populated dynamically via ui.js -->
-        </div>
+        <nav class="pill-group" id="category-pills" aria-label="Puzzle topics">
+          <!-- Plain links so every topic page can be found and indexed. ui.js replaces them with
+               identical links that also switch the book's category on a normal click. -->
+          <a class="pill active" href="/puzzles/">All</a>
+          <a class="pill" href="/puzzles/countries-word-search/">Countries</a>
+          <a class="pill" href="/puzzles/cities-word-search/">Cities</a>
+          <a class="pill" href="/puzzles/landmarks-word-search/">Landmarks</a>
+          <a class="pill" href="/puzzles/dishes-word-search/">Dishes</a>
+          <a class="pill" href="/puzzles/wildlife-word-search/">Wildlife</a>
+          <a class="pill" href="/puzzles/festivals-word-search/">Festivals</a>
+          <a class="pill" href="/puzzles/languages-word-search/">Languages</a>
+          <a class="pill" href="/puzzles/beaches-word-search/">Beaches</a>
+          <a class="pill" href="/puzzles/mountains-word-search/">Mountains</a>
+          <a class="pill" href="/puzzles/lakes-word-search/">Lakes</a>
+        </nav>
       </div>
 
       <!-- Row 2: Mode, Background & Highlighter Dropdown Pills -->
@@ -234,26 +246,9 @@
   <section class="page-intro">
     <h1>Free Geography Word Search Puzzles</h1>
     <p>Travel the world one grid at a time with 60 free puzzles across countries, cities, landmarks, dishes, wildlife, festivals, languages, beaches, mountains, and&nbsp;lakes.</p>
-    <p>Each topic spans North America, South America, Europe, Asia, Africa, and Oceania. Find 12 hidden words per puzzle online with hints and reshuffles, or open any puzzle page to print the grid and answer key.</p>
+    <p>Each topic spans North America, South America, Europe, Asia, Africa, and Oceania. Find 12 hidden words per puzzle online with hints and reshuffles, or open any puzzle page to print the grid and answer key. <a href="/puzzles/">Browse all 60 puzzles</a>.</p>
   </section>
 
-  <!-- Plain links so every puzzle page can be found and indexed (see scripts/build-pages.js) -->
-  <nav class="browse-puzzles" aria-label="Browse puzzles by topic">
-    <h2>Browse puzzles by topic</h2>
-    <ul>
-      <li><a class="pill" href="/puzzles/countries-word-search/">Countries</a></li>
-      <li><a class="pill" href="/puzzles/cities-word-search/">Cities</a></li>
-      <li><a class="pill" href="/puzzles/landmarks-word-search/">Landmarks</a></li>
-      <li><a class="pill" href="/puzzles/dishes-word-search/">Dishes</a></li>
-      <li><a class="pill" href="/puzzles/wildlife-word-search/">Wildlife</a></li>
-      <li><a class="pill" href="/puzzles/festivals-word-search/">Festivals</a></li>
-      <li><a class="pill" href="/puzzles/languages-word-search/">Languages</a></li>
-      <li><a class="pill" href="/puzzles/beaches-word-search/">Beaches</a></li>
-      <li><a class="pill" href="/puzzles/mountains-word-search/">Mountains</a></li>
-      <li><a class="pill" href="/puzzles/lakes-word-search/">Lakes</a></li>
-    </ul>
-    <p><a href="/puzzles/">See all 60 puzzles</a></p>
-  </nav>
 
   <!-- Support: corner button that opens a centred card -->
   <div class="support">

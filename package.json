@@ -6,7 +6,7 @@
   "license": "UNLICENSED",
   "scripts": {
     "start": "npx serve .",
-    "build": "node scripts/build-pages.js",
+    "build": "node build-pages.js",
     "test": "node --test"
   },
   "type": "module"

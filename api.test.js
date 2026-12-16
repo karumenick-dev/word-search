@@ -5,7 +5,7 @@ import {
   fetchPuzzles,
   loadSavedProgress,
   savePuzzleState
-} from '../api.js';
+} from './api.js';
 
 function createMemoryStorage(initial = {}) {
   const store = new Map(Object.entries(initial));

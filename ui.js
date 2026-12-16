@@ -273,19 +273,24 @@ export class BookUI {
     return path;
   }
 
+  // Each pill is a real link to its topic page (so search engines can follow it),
+  // but a plain click still just switches the category inside the book.
   renderCategoryPills(categories, activeCategory) {
     this.categoryPillsEl.innerHTML = '';
     categories.forEach((cat) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = `pill ${cat === activeCategory ? 'active' : ''}`;
-      btn.textContent = cat;
-      btn.dataset.category = cat;
-      btn.addEventListener('click', () => {
-        this.setActivePill(this.categoryPillsEl, btn);
+      const link = document.createElement('a');
+      link.href = cat === 'All' ? '/puzzles/' : `/puzzles/${cat.toLowerCase()}-word-search/`;
+      link.className = `pill ${cat === activeCategory ? 'active' : ''}`;
+      link.textContent = cat;
+      link.dataset.category = cat;
+      link.addEventListener('click', (event) => {
+        // Let ctrl/cmd/shift/middle-click open the topic page in a new tab as usual
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button > 0) return;
+        event.preventDefault();
+        this.setActivePill(this.categoryPillsEl, link);
         this.callbacks.onCategorySelect(cat);
       });
-      this.categoryPillsEl.appendChild(btn);
+      this.categoryPillsEl.appendChild(link);
     });
   }
 
