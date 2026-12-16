@@ -39,6 +39,14 @@ export async function fetchPuzzles(savedState = {}) {
   };
 }
 
+// Used for deep links such as /?puzzle=12 (the "Play online" buttons on the
+// puzzle pages). Returns -1 when the id is missing or unknown.
+export function findPuzzleIndexById(puzzles, rawId) {
+  const id = Number.parseInt(rawId, 10);
+  if (!Number.isInteger(id)) return -1;
+  return puzzles.findIndex((p) => p.id === id);
+}
+
 export function loadSavedProgress() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
