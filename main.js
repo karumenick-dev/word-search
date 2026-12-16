@@ -2,7 +2,8 @@ import {
   fetchPuzzles,
   loadSavedProgress,
   savePuzzleState,
-  buildSinglePuzzle
+  buildSinglePuzzle,
+  findPuzzleIndexById
 } from './api.js';
 import { BookUI } from './ui.js';
 
@@ -39,6 +40,11 @@ export class WanderlustApp {
       this.allPuzzles = data.puzzles;
       this.categories = ['All', ...data.categories];
       this.filteredPuzzles = [...this.allPuzzles];
+
+      // Deep link from the puzzle pages: /?puzzle=12 opens puzzle 12
+      const requestedId = new URLSearchParams(window.location?.search ?? '').get('puzzle');
+      const startIndex = findPuzzleIndexById(this.filteredPuzzles, requestedId);
+      if (startIndex >= 0) this.currentIndex = startIndex;
 
       this.ui.renderCategoryPills(this.categories, this.activeCategory);
       this.renderCurrentSpread();
