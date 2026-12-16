@@ -241,16 +241,16 @@
   <nav class="browse-puzzles" aria-label="Browse puzzles by topic">
     <h2>Browse puzzles by topic</h2>
     <ul class="topic-row">
-      <li><a class="browse-topic-link" href="/puzzles/countries-word-search/">Countries</a></li>
-      <li><a class="browse-topic-link" href="/puzzles/cities-word-search/">Cities</a></li>
-      <li><a class="browse-topic-link" href="/puzzles/landmarks-word-search/">Landmarks</a></li>
-      <li><a class="browse-topic-link" href="/puzzles/dishes-word-search/">Dishes</a></li>
-      <li><a class="browse-topic-link" href="/puzzles/wildlife-word-search/">Wildlife</a></li>
-      <li><a class="browse-topic-link" href="/puzzles/festivals-word-search/">Festivals</a></li>
-      <li><a class="browse-topic-link" href="/puzzles/languages-word-search/">Languages</a></li>
-      <li><a class="browse-topic-link" href="/puzzles/beaches-word-search/">Beaches</a></li>
-      <li><a class="browse-topic-link" href="/puzzles/mountains-word-search/">Mountains</a></li>
-      <li><a class="browse-topic-link" href="/puzzles/lakes-word-search/">Lakes</a></li>
+      <li><a class="pill browse-topic-link" href="/puzzles/countries-word-search/">Countries</a></li>
+      <li><a class="pill browse-topic-link" href="/puzzles/cities-word-search/">Cities</a></li>
+      <li><a class="pill browse-topic-link" href="/puzzles/landmarks-word-search/">Landmarks</a></li>
+      <li><a class="pill browse-topic-link" href="/puzzles/dishes-word-search/">Dishes</a></li>
+      <li><a class="pill browse-topic-link" href="/puzzles/wildlife-word-search/">Wildlife</a></li>
+      <li><a class="pill browse-topic-link" href="/puzzles/festivals-word-search/">Festivals</a></li>
+      <li><a class="pill browse-topic-link" href="/puzzles/languages-word-search/">Languages</a></li>
+      <li><a class="pill browse-topic-link" href="/puzzles/beaches-word-search/">Beaches</a></li>
+      <li><a class="pill browse-topic-link" href="/puzzles/mountains-word-search/">Mountains</a></li>
+      <li><a class="pill browse-topic-link" href="/puzzles/lakes-word-search/">Lakes</a></li>
     </ul>
     <p class="all-puzzles-wrap">
       <a class="pill all-puzzles-pill" href="/puzzles/">See all 60 puzzles</a>
@@ -296,17 +296,3 @@
   <script type="module" src="main.js"></script>
 </body>
 </html>
-```[cite: 18]
-
-### Quick Steps to Deploy and Verify
-1. **Save the HTML and CSS files:** Place this `index.html` and the matching `style.css` at your site root, then run `npm run build` if any generated pages or tests depend on your build step[cite: 18].
-2. **Hard-refresh and inspect the bottom section:** Open `[https://travelerwordsearch.com/](https://travelerwordsearch.com/)` (or your local preview), press `Ctrl + Shift + R` (`Cmd + Shift + R` on Mac) to bypass browser cache, and scroll to **Browse puzzles by topic**[cite: 18].
-   *Verification:* All 10 topic links sit in a single straight horizontal line on desktop, and **See all 60 puzzles** renders as a distinct pill directly underneath[cite: 18].
-3. **Commit and push:** Stage and push your changes to your repository so GitHub Pages updates the live site[cite: 18].
-   *Verification:* The live site reflects the updated layout without console or network errors.
-
-<ElicitationsGroup message="What would you like to do next?">
-  <Elicitation label="Check layout on mobile" query="On smaller screens, the 10 topic links scroll sideways. How can I make that look cleaner on mobile?"/>
-  <Elicitation label="Run build and tests" query="I saved the updated HTML and CSS. What commands should I run to verify everything before pushing?"/>
-  <Elicitation label="Fine-tune pill styling" query="How can I make the standalone See all 60 puzzles pill stand out slightly more from the topic links?"/>
-</ElicitationsGroup>
