@@ -986,6 +986,12 @@ body {
   text-wrap: pretty;
 }
 
+.page-intro a,
+.page-intro a:visited {
+  color: #000000;
+  font-weight: 700;
+}
+
 @media (max-width: 480px) {
   .page-intro br {
     display: none;
