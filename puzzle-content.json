@@ -1,0 +1,196 @@
+{
+  "categories": {
+    "Countries": "Start with the map. These six puzzles hide the names of countries from every inhabited continent, with 12 to find in each grid. They suit geography practice, classroom warm-ups or a quiet coffee break.",
+    "Cities": "Capitals, financial hubs and favourite travel destinations, grouped by continent. Each of the six city puzzles hides 12 names, so you can plan an imaginary round-the-world trip one grid at a time.",
+    "Landmarks": "Famous buildings, monuments and natural wonders, one puzzle per continent. The names are often long and spread across several words, which makes these some of the more challenging grids on the site.",
+    "Dishes": "Taste your way around the world. Each puzzle hides 12 well-known dishes, snacks and desserts from one region, from street food and family favourites to national specialities.",
+    "Wildlife": "Animals of the forests, plains, mountains and coasts, with one puzzle for each region. Look for big names such as lions and tigers as well as less familiar species such as the binturong and the dugong.",
+    "Festivals": "Carnivals, music festivals, religious celebrations and national holidays from around the globe. These puzzles are a good way to discover events you may want to add to a travel wish list.",
+    "Languages": "Twelve languages hide in each of these six grids, from world languages with hundreds of millions of speakers to Indigenous and regional languages with far smaller communities.",
+    "Beaches": "Sandy bays, surf breaks and island hideaways from every continent. Each puzzle hides 12 beaches and coastal spots, many of them with multi-word names that you will need to trace across the grid.",
+    "Mountains": "Peaks, volcanoes and mountain ranges, one puzzle for each region. Some entries use the short form of a name, so keep an eye out for the single word on the list rather than the full title.",
+    "Lakes": "Great Lakes, glacial lakes, crater lakes and inland seas. Each of the six puzzles hides 12 lakes from one region, with plenty of short names to spot between the longer ones."
+  },
+  "puzzles": {
+    "1": {
+      "intro": "North America stretches from Canada to the Caribbean, and this puzzle samples all of it: Canada, the United States and Mexico, Central American neighbours such as Guatemala, Honduras, Nicaragua and Costa Rica, and island nations including Cuba, Jamaica, Barbados and the Bahamas. Aruba is in the grid too; it is a constituent country of the Kingdom of the Netherlands rather than an independent state."
+    },
+    "2": {
+      "intro": "All twelve independent countries of South America are hidden here, from the Andean nations of Peru, Bolivia and Ecuador to the Atlantic giants Brazil and Argentina, plus Venezuela and Colombia on the Caribbean coast and little Suriname and Guyana on the northern coast."
+    },
+    "3": {
+      "intro": "A tour of Europe from the Atlantic to the Baltic: Portugal and France in the west, Germany, Poland and Switzerland in the middle, Denmark, Norway and Finland in the north, and Albania and Croatia in the Balkans. Malta, a small island nation in the Mediterranean, is the shortest name in the grid."
+    },
+    "4": {
+      "intro": "Asia is the world's largest continent, and this puzzle jumps across it: Azerbaijan in the Caucasus, the Gulf states of Bahrain and Qatar, Israel, India, China, Japan, South Korea and Taiwan, plus Southeast Asia's Malaysia, the Philippines and Singapore. Some of the names are long, so scan diagonals as well as rows."
+    },
+    "5": {
+      "intro": "Twelve African countries from every direction: Egypt and Libya in the north, Senegal, Ghana and Cameroon in the west, Kenya, Tanzania and Uganda in the east, and Angola, Botswana and Zimbabwe in the south. Madagascar, the large island off the southeast coast, is the longest name in the list."
+    },
+    "6": {
+      "intro": "Eleven of Oceania's sovereign states, Australia, New Zealand, Fiji, Kiribati, Nauru, Palau, Samoa, Solomon Islands, Tonga, Tuvalu and Vanuatu, share this grid with Niue, a self-governing island in free association with New Zealand. Several of these are tiny island nations, so short names like Fiji and Niue can be the hardest to spot."
+    },
+    "7": {
+      "intro": "Big-name North American cities from three countries: New York City, Los Angeles, Chicago, Miami, Las Vegas, San Francisco and Washington DC in the United States, Toronto, Montreal and Vancouver in Canada, and Mexico City and Cancun in Mexico. Remember that spaces are removed, so Las Vegas becomes one unbroken string of letters."
+    },
+    "8": {
+      "intro": "Many of these are capitals: Buenos Aires, Santiago, Lima, Quito, Bogotá, Montevideo and Asunción, plus La Paz, Bolivia's seat of government. Brazil is represented by Rio de Janeiro, São Paulo and Recife, and Colombia by Medellín. Accents are dropped inside the grid, so Bogotá is hidden as BOGOTA."
+    },
+    "9": {
+      "intro": "The classic European city-break list: Paris, London, Rome, Madrid, Berlin, Amsterdam, Vienna, Prague, Lisbon, Athens, Barcelona and Milan. Athens and Rome both have histories stretching back thousands of years, while Barcelona and Milan are the two names here that are not national capitals."
+    },
+    "10": {
+      "intro": "Twelve of Asia's biggest and busiest cities, including Tokyo, Beijing, Shanghai, Seoul, Delhi, Mumbai, Bangkok, Singapore, Kuala Lumpur, Hong Kong and Dubai. Istanbul is the odd one out: it sits on both sides of the Bosphorus and so spans Europe and Asia."
+    },
+    "11": {
+      "intro": "African cities that are capitals, ports and business hubs: Accra, Addis Ababa, Algiers, Cairo, Dakar, Kigali and Nairobi are national capitals, while Lagos, Johannesburg, Casablanca and Abidjan are major commercial centres. Cape Town is home to South Africa's parliament."
+    },
+    "12": {
+      "intro": "Australia and New Zealand dominate this list with Sydney, Melbourne, Brisbane, Perth, Adelaide, Auckland, Wellington and Christchurch. The Pacific islands are here too: Apia in Samoa, Suva and Nadi in Fiji, and Port Moresby in Papua New Guinea. Wellington, Apia, Suva and Port Moresby are all national capitals."
+    },
+    "13": {
+      "intro": "Iconic sights from the United States, Canada and Mexico: the Statue of Liberty and Times Square in New York, the White House and the Lincoln Memorial in Washington, the Golden Gate Bridge and Alcatraz Island in California, Toronto's CN Tower, Niagara Falls on the Canada-US border, Mount Rushmore, the Grand Canyon, and the ancient Mexican sites of Chichen Itza and Teotihuacan."
+    },
+    "14": {
+      "intro": "South America's most photographed places: Christ the Redeemer and Sugarloaf above Rio de Janeiro, Peru's Machu Picchu and Nazca Lines, Lake Titicaca on the Peru-Bolivia border, Iguazu Falls on the Argentina-Brazil border, Bolivia's Uyuni Salt Flats, Mount Roraima, and the wild landscapes of Patagonia and Fitz Roy. The Galápagos Islands belong to Ecuador and Easter Island's Moai statues belong to Chile."
+    },
+    "15": {
+      "intro": "Famous European landmarks from Paris's Eiffel Tower and London's Big Ben to Rome's Colosseum and Trevi Fountain, Athens's Acropolis, Barcelona's La Sagrada Familia and Germany's Brandenburg Gate and Neuschwanstein castle. Stonehenge, the Leaning Tower of Pisa, the Louvre and St Peter's Basilica complete the set."
+    },
+    "16": {
+      "intro": "Wonders of Asia and the Middle East: India's Taj Mahal and Hawa Mahal, Cambodia's Angkor Wat, Thailand's Wat Arun, Myanmar's Shwedagon Pagoda, Jordan's Petra, Dubai's Burj Khalifa, Istanbul's Hagia Sophia, the Wailing Wall in Jerusalem, Tokyo Tower, China's Terracotta Army and Mount Everest."
+    },
+    "17": {
+      "intro": "Africa's natural and historic highlights: the Giza Pyramids and Karnak Temple in Egypt, Table Mountain, Robben Island and the Cape of Good Hope in South Africa, Mount Kilimanjaro and the Ngorongoro Crater in Tanzania, Victoria Falls on the Zambia-Zimbabwe border, the Maasai Mara in Kenya and Morocco's Ait Benhaddou."
+    },
+    "18": {
+      "intro": "Landmarks across Australia and New Zealand. Sydney supplies the Opera House, the Harbour Bridge and Bondi Beach, while Uluru, the Great Barrier Reef, the Bungle Bungles, Port Arthur and the Twelve Apostles on Victoria's coast are further Australian icons. New Zealand's Milford Sound, Mount Cook, Hobbiton and the glowworm Waitomo Caves complete the trip."
+    },
+    "19": {
+      "intro": "American diner classics such as cheeseburgers, hot dogs, fried chicken, mac and cheese and apple pie share this grid with Canada's poutine, Mexican-inspired tacos and burritos, Louisiana's jambalaya, New England's clam chowder, New York-style bagels and barbecue ribs. Bagel is one of the shortest words in the grid, so scan every direction for it."
+    },
+    "20": {
+      "intro": "Argentina's asado, Brazil's feijoada and moqueca, Peru's ceviche, ají de gallina and lomo saltado, Colombia's arepas and bandeja paisa, and the empanadas found across the continent all appear here. Churrasco, pastel and tamales are on the list too. Ají de gallina is a long one, so trace it carefully across rows and diagonals."
+    },
+    "21": {
+      "intro": "Comfort food from across Europe: Italy's pizza, spaghetti and lasagna, Spain's paella, Greece's moussaka, Germany's bratwurst, schnitzel from Germany and Austria, Poland's pierogi, Hungary's goulash, Eastern European borscht, French crêpes and British fish and chips. The accent on crêpes is dropped in the grid."
+    },
+    "22": {
+      "intro": "A tour of Asian kitchens: ramen, sushi and katsu curry from Japan, bulgogi from Korea, pho from Vietnam, pad thai from Thailand, nasi goreng and satay from Southeast Asia, biryani from India, and dim sum, dumplings and hot pot from China. Pho is the shortest word, so it is easy to miss."
+    },
+    "23": {
+      "intro": "Ethiopia's injera, Egypt's koshari, Morocco's tagine and couscous, Nigeria's suya and egusi soup, and West African jollof rice, a dish several countries proudly claim as their own. South Africa contributes bobotie and bunny chow, and Angola contributes muamba de galinha. Piri piri chicken is a favourite in Angola and Mozambique, and pap is a staple across southern Africa."
+    },
+    "24": {
+      "intro": "Australian and New Zealand favourites include Anzac biscuits, lamingtons, meat pie, Tim Tams, fairy bread, sausage sizzle and pavlova, a dessert both countries claim. Barramundi, kangaroo meat and witchetty grub add a wilder touch, and the Māori hāngi, food cooked in an earth oven, is here too."
+    },
+    "25": {
+      "intro": "Animals you might meet in North America's forests, prairies and mountains: the bald eagle, the American bison, moose, grizzly bears and black bears, white-tailed deer, coyotes, bobcats, mountain lions, beavers, raccoons and skunks. Pay attention to the two bears, because they share a word."
+    },
+    "26": {
+      "intro": "Rainforest and Andean wildlife: jaguars, anacondas, capybaras, sloths, tapirs, anteaters, howler monkeys, toucans, macaws and piranhas live in and around the Amazon basin, while condors and llamas are icons of the Andes. The capybara is the world's largest rodent."
+    },
+    "27": {
+      "intro": "Mammals and birds of Europe's forests and mountains: brown bears, wolves, Eurasian lynx, European bison, red deer, red foxes, badgers, hedgehogs, alpine ibex and chamois in the Alps, and two owls, the barn owl and the Eurasian eagle owl. Several entries start with the same word, so read the whole name before you circle it."
+    },
+    "28": {
+      "intro": "Bengal tigers, giant pandas, snow leopards, red pandas, orangutans, Asian elephants, Komodo dragons, Indian cobras, Indian peacocks, yaks, Asiatic black bears and the binturong, a civet relative sometimes called the bearcat. Yak is the shortest name in the list."
+    },
+    "29": {
+      "intro": "The classic safari list. All of the Big Five are here: lion, African elephant, African leopard, African buffalo and rhinoceros. Cheetahs, giraffes, gorillas, hippopotamuses, hyenas, meerkats and zebras complete the 12, so you can tick them off like a game drive."
+    },
+    "30": {
+      "intro": "Australasian wildlife: marsupials such as the koala, the red kangaroo, the tree kangaroo and the Tasmanian devil, the egg-laying platypus, birds including the emu and the kookaburra, and reptiles such as the saltwater crocodile, the green tree python and the frill-necked lizard. Dingoes and dugongs complete the set."
+    },
+    "31": {
+      "intro": "Music, culture and street celebration across the continent: Mardi Gras and Jazz Fest in New Orleans, Day of the Dead and the Guelaguetza in Mexico, the Calgary Stampede, the Quebec Carnival, Pasadena's Rose Parade, Coachella, Burning Man and South by Southwest in the United States, and Woodstock, the famous 1969 festival that was a one-time event. Some of these entries use abbreviations such as SXSW."
+    },
+    "32": {
+      "intro": "Hidden here are Brazil's Carnival, Festa Junina, Rock in Rio and the Parintins folklore festival in the Amazon, Peru's Inti Raymi sun festival and Candelaria festival, Argentina's Vendimia wine harvest, Colombia's vallenato festival, Chile's Viña del Mar, a tango festival, a Pachamama festival and Semana Santa, or Holy Week. Viña del Mar loses its tilde in the grid."
+    },
+    "33": {
+      "intro": "European festivals, from Pamplona's Running of the Bulls and Buñol's La Tomatina to Munich's Oktoberfest, the Edinburgh Fringe, Venice's Carnevale, Hungary's Sziget, Belgium's Tomorrowland, Denmark's Roskilde, England's Glastonbury, Saint Patrick's Day and Germany's Wurstmarkt, plus a Winter Wonderland."
+    },
+    "34": {
+      "intro": "Festivals of light, colour and new beginnings: Diwali, Holi and Baisakhi in India, Songkran and Loy Krathong in Thailand, Thaipusam, Japan's Hanami cherry-blossom viewing and Kyoto's Gion Matsuri, Vietnam's Tet, the Lantern and Mid-Autumn festivals, and the Hmong New Year. Look for the shorter names like Holi first."
+    },
+    "35": {
+      "intro": "Ethiopia's Timkat and Irreecha, the Umhlanga reed dance of Eswatini, Burkina Faso's FESPACO film festival, Zimbabwe's HIFA, Malawi's Lake of Stars, Zanzibar's Mwaka Kogwa and Sauti za Busara, Morocco's Gnaoua festival, plus Durbar celebrations, film and jazz festivals in Addis Ababa and Cape Town. Accents and spaces are removed in the grid."
+    },
+    "36": {
+      "intro": "Celebrations from Australia and New Zealand: Australia Day, Melbourne's Moomba, Sydney's New Year's Eve fireworks, Carols by Candlelight, the Woodford Folk Festival, Auckland's Pasifika Festival celebrating Pacific island cultures, Queenstown and Dunedin festivals and more. Many are multi-word entries, so scan for long runs of letters."
+    },
+    "37": {
+      "intro": "Spanish, English and French are the big three across North America, but the continent is also home to Indigenous languages such as Cree, Navajo, Nahuatl in Mexico, Inuktitut in Arctic Canada and Ojibwe around the Great Lakes, and to languages brought by other communities, including Haitian Creole, Chinese, Tagalog and Vietnamese. Cree is the shortest name here."
+    },
+    "38": {
+      "intro": "Spanish and Portuguese are the main official languages of South America, but Indigenous languages thrive across the continent: Quechua and Aymara in the Andes, Guarani in Paraguay, Mapudungun among the Mapuche, and Wayuu, Warao, Yanomami, Ticuna, Achagua and Chiquitano in the lowlands and borderlands."
+    },
+    "39": {
+      "intro": "Twelve languages that shape European culture: English, French, German, Italian, Spanish, Portuguese, Dutch, Greek, Polish, Czech, Russian and Ukrainian. Greek has its own alphabet, and Russian and Ukrainian use Cyrillic, but in this grid every word is spelled with the Latin alphabet."
+    },
+    "40": {
+      "intro": "Mandarin, Hindi and Bengali are among the most widely spoken languages in the world, and they sit here with Arabic, Japanese, Korean, Urdu, Telugu, Thai, Turkish, Vietnamese and Russian. Asia is home to an enormous range of languages, so this puzzle only skims the surface."
+    },
+    "41": {
+      "intro": "Africa is home to well over a thousand languages. This puzzle picks 12: Swahili, Hausa, Yoruba, Igbo, Amharic, Oromo, Somali, Zulu, Shona, Fulani, Berber and Arabic. Together they span East, West, North and Southern Africa."
+    },
+    "42": {
+      "intro": "Pacific languages from Maori in New Zealand and Tahitian in French Polynesia to Samoan, Tongan, Fijian, Chamorro in Guam, Marshallese and Palauan, Tok Pisin and Hiri Motu in Papua New Guinea, and Bislama in Vanuatu. English is on the list as well, since it is widely spoken across the region."
+    },
+    "43": {
+      "intro": "Sun, sand and surf across Mexico, the Caribbean and the United States: Cancún, Tulum, Playa del Carmen and Playa Norte in Mexico, Grace Bay in Turks and Caicos, Seven Mile Beach in Grand Cayman, Eagle Beach in Aruba, Waikiki and Hapuna in Hawaii, Clearwater Beach and South Beach in Florida, and Pink Sand Beach in the Bahamas."
+    },
+    "44": {
+      "intro": "Brazil supplies most of this list: Copacabana, Ipanema, Barra da Tijuca, Lopes Mendes, Jericoacoara, Praia do Rosa, Baía do Sancho and Taipus de Fora. Máncora in Peru, Montañita in Ecuador, Punta del Este in Uruguay and El Cabo de la Vela in Colombia add some variety."
+    },
+    "45": {
+      "intro": "Some of Europe's most photographed shores: Navagio and Elafonissi in Greece, Playa de las Catedrales and the Balearic coves of Cala Macarella and Ses Illetes in Spain, Cala Goloritzé and San Vito lo Capo in Italy, Praia da Marinha in Portugal, Zlatni Rat in Croatia, Sveti Stefan in Montenegro, Reynisfjara in Iceland and Fig Tree Bay in Cyprus."
+    },
+    "46": {
+      "intro": "Boracay and El Nido in the Philippines, Phuket in Thailand, Nha Trang in Vietnam, Kuta Beach in Bali, Miyako Island in Japan, Haeundae in South Korea, Cox's Bazar in Bangladesh, Ngapali in Myanmar, Radhanagar in India and Tioman Island in Malaysia. White Beach is Boracay's famous stretch."
+    },
+    "47": {
+      "intro": "Africa's coasts and islands: Diani in Kenya, Nungwi in Zanzibar, Belle Mare in Mauritius, Anse Source d'Argent in the Seychelles, Bazaruto in Mozambique, Essaouira in Morocco, Saly in Senegal, Elmina in Ghana, Santa Maria in Cape Verde, Clifton in Cape Town and Namibia's Skeleton Coast. Cape Maclear sits on Lake Malawi."
+    },
+    "48": {
+      "intro": "Australia leads the way with Bondi, Bells Beach, Byron Bay, Whitehaven, Cable Beach, Coral Bay, Currumbin and Hyams Beach. New Zealand's Hot Water Beach, Fiji's Natadola, Vanuatu's Champagne Beach and Bora Bora's Matira beach round out the trip across the Pacific."
+    },
+    "49": {
+      "intro": "Denali in Alaska is the highest peak in North America. The list also includes Mount Rainier and Mount Hood in the Cascades, Mount Logan in Canada's Yukon, Mount Elbert in Colorado, Canada's Mount Robson, Mexico's Pico de Orizaba and Hawaii's Haleakalā and Mauna Kea. Several entries use short names such as Hood, Logan and Robson."
+    },
+    "50": {
+      "intro": "The Andes run the length of South America, and this puzzle visits some of their highlights: Aconcagua, the highest peak in the Americas, Chimborazo in Ecuador, Huascarán in Peru, Illimani in Bolivia, Patagonia's Fitz Roy and Cerro Torre, Vinicunca, Ojos del Salado and Brazil's Pico da Neblina."
+    },
+    "51": {
+      "intro": "Alpine giants such as Mont Blanc, the Matterhorn, the Zugspitze and the Grossglockner share this grid with the Pyrenees, Etna, Olympus, Ben Nevis, Triglav, Slovakia's Velký Kriváň and Spain's Teide. Elbrus, in Russia's Caucasus, is the highest peak in Europe if the continental boundary is drawn along the Caucasus watershed."
+    },
+    "52": {
+      "intro": "Ten of the world's fourteen 8,000-metre peaks are in this grid: Everest, K2 (here as Godwin Austen), Kangchenjunga, Lhotse, Makalu, Manaslu, Annapurna, Shishapangma, Nanga Parbat and Hidden Peak, also known as Gasherbrum I. Japan's Fuji and Iran's Damavand complete the list."
+    },
+    "53": {
+      "intro": "Kilimanjaro is the highest mountain in Africa, and it joins Mount Kenya, Mount Meru, Elgon, the Rwenzori range, Nyiragongo, Simien, the Atlas, the Drakensberg, Table Mountain, Namibia's Brandberg and Algeria's Tahat. East Africa's volcanoes and Ethiopia's highlands are especially well represented."
+    },
+    "54": {
+      "intro": "Aoraki, also called Mount Cook, is New Zealand's highest peak. Tongariro, Ruapehu and Taranaki are North Island volcanoes, Kosciuszko is mainland Australia's highest point, and Cradle Mountain, the Glass House Mountains, Wollumbin, Mount Wilhelm in Papua New Guinea, Mount Yasur in Vanuatu and Mount Gower on Lord Howe Island add variety."
+    },
+    "55": {
+      "intro": "All five Great Lakes are hidden here: Superior, Michigan, Huron, Erie and Ontario. Canada's Winnipeg and Great Bear, the United States' Tahoe, Crater Lake and Great Salt Lake, Champlain between New York and Vermont, and Nicaragua, Central America's largest lake, make up the rest."
+    },
+    "56": {
+      "intro": "Lake Titicaca on the Peru-Bolivia border is the best known, but this puzzle visits many others: Venezuela's Maracaibo, Patagonia's Argentino, Viedma and Nahuel Huapi, Bolivia's colourful Laguna Colorada and Laguna Verde, Poopó, Chile's Chungará and Pehoé, and Colombia's Guatavita."
+    },
+    "57": {
+      "intro": "Europe's lakes range from vast to picturesque. Ladoga and Onega in Russia are the two largest in Europe, Geneva, Lucerne, Constance and Maggiore lie around the Alps, Loch Ness and Loch Lomond are in Scotland, and Balaton, Bled, Ohrid and Saimaa round out the set."
+    },
+    "58": {
+      "intro": "Baikal in Siberia is the world's deepest lake. It shares the grid with the Caspian Sea, Balkhash, Issyk-Kul, Japan's Biwa, Indonesia's Toba, Cambodia's Tonle Sap, China's Qinghai, Khanka and the Sea of Galilee, plus two that have largely dried up: the Aral Sea and Lop Nur. Three of the names say sea, but all three are inland bodies of water."
+    },
+    "59": {
+      "intro": "Victoria is Africa's largest lake and Tanganyika is one of its deepest. Albert, Edward, Kivu, Malawi, Naivasha, Natron and Turkana lie along the East African Rift, while Mweru, Chad in the Sahel and Volta, a vast reservoir in Ghana, complete the list. Chad and Kivu are the shortest names."
+    },
+    "60": {
+      "intro": "New Zealand's South Island is famous for glacial lakes, and Pukaki, Tekapo, Wakatipu, Wanaka and Manapouri are all here, along with North Island's Taupō, the country's largest lake, and Rotorua. Australia adds Lake Eyre, Canberra's artificial Lake Burley Griffin and the Queensland crater lakes of Eacham and Barrine."
+    }
+  }
+}
