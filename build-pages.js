@@ -72,9 +72,13 @@ const joinList = (items) =>
     ? items.join('')
     : `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`;
 
-/** Use the longest candidate that fits; Google cuts titles at roughly 60 characters. */
-function fitTitle(candidates, max = 65) {
+/** Use the longest candidate that fits; Google truncates titles around 60 characters. */
+function fitTitle(candidates, max = 60) {
   return candidates.find((t) => t.length <= max) ?? candidates[candidates.length - 1];
+}
+
+function fitDescription(candidates, max = 158) {
+  return candidates.find((d) => d.length <= max) ?? candidates[candidates.length - 1];
 }
 
 const puzzlePath = (p) => `/puzzles/${slugify(p.name)}-word-search/`;
@@ -269,19 +273,24 @@ function gridHint(p) {
 
 function puzzleDescription(p) {
   const nice = p.words.map(titleCase);
+  const candidates = [];
   for (let n = 3; n >= 1; n--) {
-    const text = `Free ${p.name} word search: find ${p.words.length} hidden words including ${joinList(nice.slice(0, n))}. Play online or print it with the answer key.`;
-    if (text.length <= 160) return text;
+    candidates.push(
+      `Find ${p.words.length} ${p.name.toLowerCase()} words—including ${joinList(nice.slice(0, n))}—in this free geography word search. Play online or print with the answer key.`
+    );
   }
-  return `Free ${p.name} word search with ${p.words.length} hidden words. Play online or print it.`;
+  candidates.push(
+    `Free ${p.name} word search with ${p.words.length} hidden words. Play online with hints or print the grid and answer key.`
+  );
+  return fitDescription(candidates, 158);
 }
 
 function renderPuzzlePage(p, data) {
   const urlPath = puzzlePath(p);
   const url = absolute(urlPath);
   const title = fitTitle([
-    `${p.name} Word Search – Free Online & Printable | ${SITE_NAME}`,
-    `${p.name} Word Search – Free & Printable | ${SITE_NAME}`,
+    `${p.name} Word Search — Free Printable & Online | ${SITE_NAME}`,
+    `${p.name} Word Search — Printable & Online | ${SITE_NAME}`,
     `${p.name} Word Search | ${SITE_NAME}`
   ]);
   const description = puzzleDescription(p);
@@ -359,7 +368,7 @@ ${p.words.map((w) => `            <li>${esc(w)}</li>`).join('\n')}
 
       <section class="about">
         <h2>About this puzzle</h2>
-        <p>This is puzzle ${p.id} of ${data.puzzles.length} in the ${esc(p.category)} collection. It hides ${p.words.length} words in a ${p.size} × ${p.size} grid. The longest word is ${esc(p.longest.display)} (${p.longest.letters} letters) and the shortest is ${esc(p.shortest.display)} (${p.shortest.letters} letters). ${gridHint(p)}</p>
+        <p>Puzzle ${p.id} of ${data.puzzles.length} in the ${esc(p.category)} collection hides ${p.words.length} ${esc(p.region)} words in a ${p.size} × ${p.size} grid. The longest word is ${esc(p.longest.display)} (${p.longest.letters} letters) and the shortest is ${esc(p.shortest.display)} (${p.shortest.letters} letters). ${gridHint(p)}</p>
         <dl class="facts">
           <div><dt>Category</dt><dd><a href="${categoryPath(p.category)}">${esc(p.category)}</a></dd></div>
           <div><dt>Region</dt><dd>${esc(p.region)}</dd></div>
@@ -409,11 +418,15 @@ function renderCategoryPage(category, data) {
   const url = absolute(urlPath);
   const list = data.puzzles.filter((p) => p.category === category);
   const title = fitTitle([
-    `${category} Word Search: ${list.length} Free Geography Puzzles | ${SITE_NAME}`,
+    `${category} Word Search Puzzles — Printable & Online | ${SITE_NAME}`,
     `${category} Word Search Puzzles | ${SITE_NAME}`
   ]);
   const regions = joinList(list.map((p) => p.region));
-  const description = `Play or print ${list.length} free ${category.toLowerCase()} word search puzzles covering ${regions}. ${list.length * list[0].words.length} words to find, no ads.`;
+  const totalWords = list.length * (list[0]?.words.length ?? 12);
+  const description = fitDescription([
+    `Play or print ${list.length} free ${category.toLowerCase()} word search puzzles covering ${regions}. Includes ${totalWords} words and answer keys.`,
+    `Play or print ${list.length} free ${category.toLowerCase()} word search puzzles across world regions. Includes grids, word lists and answer keys.`
+  ], 158);
   const trail = [
     { name: 'Home', path: '/' },
     { name: 'Puzzles', path: HUB_PATH },
@@ -469,8 +482,14 @@ function renderHubPage(data) {
   const urlPath = HUB_PATH;
   const url = absolute(urlPath);
   const total = data.puzzles.length;
-  const title = `All ${total} Free Geography Word Search Puzzles | ${SITE_NAME}`;
-  const description = `Browse all ${total} free geography word search puzzles: countries, cities, landmarks, dishes, wildlife and more. Play online or print any puzzle.`;
+  const title = fitTitle([
+    `${total} Free Geography Word Search Puzzles | ${SITE_NAME}`,
+    `Free Geography Word Search Puzzles | ${SITE_NAME}`
+  ]);
+  const description = fitDescription([
+    `Play or print ${total} free geography word search puzzles across ${data.categories.length} topics and 6 regions. Includes grids, word lists and answer keys.`,
+    `Browse ${total} free geography word search puzzles across countries, cities, landmarks, wildlife and more. Play online or print with answer keys.`
+  ], 158);
   const trail = [
     { name: 'Home', path: '/' },
     { name: 'Puzzles', path: urlPath }
@@ -515,7 +534,7 @@ function renderHubPage(data) {
   const body = `  <main class="wrap">
 ${breadcrumbs(trail)}
     <h1>Free Geography Word Search Puzzles</h1>
-    <p class="intro">${SITE_NAME} has ${total} free word search puzzles in ${data.categories.length} topics, one for each of six world regions: North America, South America, Europe, Asia, Africa and Oceania. Every puzzle hides 12 words and has its own page with the word list, a printable grid and an answer key. You can also play any puzzle online, with hints and reshuffles.</p>
+    <p class="intro">Explore ${total} free geography puzzles across ${data.categories.length} topics and six world regions—North America, South America, Europe, Asia, Africa, and Oceania. Every puzzle hides 12 words on its own page with online play, hints and reshuffles, a printable grid, and an answer key.</p>
     <p class="actions"><a class="btn" href="/">Play online</a></p>
 ${sections}
   </main>`;
