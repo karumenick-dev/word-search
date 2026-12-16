@@ -237,7 +237,7 @@
     <p>Each topic spans North America, South America, Europe, Asia, Africa, and Oceania. Find 12 hidden words per puzzle online with hints and reshuffles, or open any puzzle page to print the grid and answer key.</p>
   </section>
 
-<!-- Plain links so every puzzle page can be found and indexed (see scripts/build-pages.js) -->
+  <!-- Plain links so every puzzle page can be found and indexed (see scripts/build-pages.js) -->
   <nav class="browse-puzzles" aria-label="Browse puzzles by topic">
     <h2>Browse puzzles by topic</h2>
     <ul class="topic-row">
@@ -296,3 +296,17 @@
   <script type="module" src="main.js"></script>
 </body>
 </html>
+```[cite: 18]
+
+### Quick Steps to Deploy and Verify
+1. **Save the HTML and CSS files:** Place this `index.html` and the matching `style.css` at your site root, then run `npm run build` if any generated pages or tests depend on your build step[cite: 18].
+2. **Hard-refresh and inspect the bottom section:** Open `[https://travelerwordsearch.com/](https://travelerwordsearch.com/)` (or your local preview), press `Ctrl + Shift + R` (`Cmd + Shift + R` on Mac) to bypass browser cache, and scroll to **Browse puzzles by topic**[cite: 18].
+   *Verification:* All 10 topic links sit in a single straight horizontal line on desktop, and **See all 60 puzzles** renders as a distinct pill directly underneath[cite: 18].
+3. **Commit and push:** Stage and push your changes to your repository so GitHub Pages updates the live site[cite: 18].
+   *Verification:* The live site reflects the updated layout without console or network errors.
+
+<ElicitationsGroup message="What would you like to do next?">
+  <Elicitation label="Check layout on mobile" query="On smaller screens, the 10 topic links scroll sideways. How can I make that look cleaner on mobile?"/>
+  <Elicitation label="Run build and tests" query="I saved the updated HTML and CSS. What commands should I run to verify everything before pushing?"/>
+  <Elicitation label="Fine-tune pill styling" query="How can I make the standalone See all 60 puzzles pill stand out slightly more from the topic links?"/>
+</ElicitationsGroup>
