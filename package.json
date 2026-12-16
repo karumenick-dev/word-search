@@ -5,7 +5,9 @@
   "private": true,
   "license": "UNLICENSED",
   "scripts": {
-    "start": "npx serve ."
+    "start": "npx serve .",
+    "build": "node scripts/build-pages.js",
+    "test": "node --test"
   },
   "type": "module"
 }
